@@ -2,6 +2,7 @@
 
 import {useState} from 'react';
 import type {TransactionFilters} from '@/lib/api/queries/transactions';
+import {calendarMonthKey} from '@/lib/calendar-month';
 import {TransactionFiltersBar} from '@/components/transactions/transaction-filters';
 import {TransactionTable} from '@/components/transactions/transaction-table';
 
@@ -11,7 +12,8 @@ export function TransactionsView() {
   const [filters, setFilters] = useState<TransactionFilters>({
     page: 1,
     pageSize: DEFAULT_PAGE_SIZE,
-    sort: '-date'
+    sort: '-date',
+    month: calendarMonthKey()
   });
 
   return (

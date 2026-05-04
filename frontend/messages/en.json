@@ -374,6 +374,8 @@
   "Budgets": {
     "title": "Budgets",
     "subtitle": "Set monthly limits per category and track their execution.",
+    "spendMonth": "Spending month",
+    "spendMonthHint": "Progress bars use expenses in this calendar month only. Pick April if your Fuel charges are dated in April.",
     "addCTA": "New budget",
     "form": {
       "title": "New budget",

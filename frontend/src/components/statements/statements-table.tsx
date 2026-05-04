@@ -105,10 +105,7 @@ export function StatementsTable() {
               <TableCell>
                 <div className="flex flex-col">
                   <Link
-                    href={{
-                      pathname: '/dashboard/statements/[id]',
-                      params: {id: s.id}
-                    }}
+                    href={`/dashboard/statements/${s.id}`}
                     className="font-medium hover:underline"
                   >
                     {s.originalFilename}
@@ -149,12 +146,7 @@ export function StatementsTable() {
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
                     <DropdownMenuItem asChild className="gap-2">
-                      <Link
-                        href={{
-                          pathname: '/dashboard/statements/[id]',
-                          params: {id: s.id}
-                        }}
-                      >
+                      <Link href={`/dashboard/statements/${s.id}`}>
                         <Eye className="h-4 w-4" />
                         {tStatements('view')}
                       </Link>

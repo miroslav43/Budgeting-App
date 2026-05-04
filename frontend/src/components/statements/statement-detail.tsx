@@ -18,7 +18,7 @@ import {ScrollArea} from '@/components/ui/scroll-area';
 import {StatusBadge} from '@/components/statements/status-badge';
 import {ProcessingPhaseIndicator} from '@/components/statements/processing-phase-indicator';
 import {ConfidenceIndicator} from '@/components/transactions/confidence-indicator';
-import {cn} from '@/lib/utils';
+import {cn, sanitizeForReactText} from '@/lib/utils';
 
 export function StatementDetail({id}: {id: string}) {
   const tStatements = useTranslations('Statements');
@@ -100,7 +100,7 @@ export function StatementDetail({id}: {id: string}) {
                       </span>
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-medium">
-                          {tx.merchantName ?? tx.description ?? '—'}
+                          {sanitizeForReactText(tx.merchantName ?? tx.description) || '—'}
                         </p>
                         <p className="text-xs text-muted-foreground">
                           {getCategoryLabel(tx.category ?? 'Other', tCat)}

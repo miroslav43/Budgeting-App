@@ -14,7 +14,7 @@ import {
 } from '@/components/ui/card';
 import {Button} from '@/components/ui/button';
 import {Skeleton} from '@/components/ui/skeleton';
-import {cn} from '@/lib/utils';
+import {cn, sanitizeForReactText} from '@/lib/utils';
 import type {Transaction} from '@/types';
 
 type Props = {
@@ -63,7 +63,7 @@ export function RecentTransactions({data, isLoading = false}: Props) {
               >
                 <div className="min-w-0">
                   <p className="truncate text-sm font-medium">
-                    {tx.merchantName ?? tx.description ?? '—'}
+                    {sanitizeForReactText(tx.merchantName ?? tx.description) || '—'}
                   </p>
                   <p className="truncate text-xs text-muted-foreground">
                     {getCategoryLabel(tx.category ?? 'Other', tCat)} ·{' '}

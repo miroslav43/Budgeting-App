@@ -78,8 +78,26 @@ else
   source .venv/bin/activate
 fi
 
+# Editable install supplies uvicorn, fastapi, etc. Repair if venv was partially created.
+if ! "$ROOT/backend/.venv/bin/python" -c "import uvicorn" 2>/dev/null; then
+  echo "   -- backend venv missing deps; running pip install -e ."
+  if command -v uv >/dev/null 2>&1; then
+    uv pip install -e .
+  else
+    "$ROOT/backend/.venv/bin/python" -m pip install -q -e .
+  fi
+fi
+
+# Always invoke uvicorn via this venv's Python — a global `uvicorn` on PATH (e.g. conda)
+# would spawn the wrong interpreter and miss deps like `postgrest`.
+PYTHON_BIN="$ROOT/backend/.venv/bin/python"
+if [[ ! -x "$PYTHON_BIN" ]]; then
+  echo "[FAIL] Backend venv missing interpreter: $PYTHON_BIN" >&2
+  exit 1
+fi
+
 # Run uvicorn with nohup so it survives terminal close; setsid for clean process group.
-nohup uvicorn app.main:app \
+nohup "$PYTHON_BIN" -m uvicorn app.main:app \
   --host 0.0.0.0 --port 8000 --reload \
   >"$LOG_DIR/backend.log" 2>&1 &
 BACKEND_PID=$!
@@ -114,6 +132,10 @@ if [[ ! -d "node_modules" ]]; then
     npm install
   fi
 fi
+
+# Next.js only auto-loads `.env*` from `frontend/`; mirror root `.env` so middleware
+# always sees NEXT_PUBLIC_* (also gitignored via root `.env.local`).
+cp "$ROOT/.env" "$ROOT/frontend/.env.local"
 
 if [[ "$PKG_MGR" == "pnpm" ]]; then
   nohup pnpm dev >"$LOG_DIR/frontend.log" 2>&1 &

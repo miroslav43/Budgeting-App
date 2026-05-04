@@ -13,13 +13,10 @@ import {TopExpensesList} from '@/components/dashboard/top-expenses-list';
 import {RecentTransactions} from '@/components/dashboard/recent-transactions';
 import {ActiveBudgets} from '@/components/dashboard/active-budgets';
 import {LatestStatements} from '@/components/dashboard/latest-statements';
-
-function currentMonthKey(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-}
+import {calendarMonthKey} from '@/lib/calendar-month';
 
 export function DashboardContent({month}: {month?: string}) {
+  const monthKey = month ?? calendarMonthKey();
   const summary = useQuery(dashboardSummaryQuery({month}));
   const charts = useQuery(dashboardChartsQuery({month}));
   const top = useQuery(topExpensesQuery({month, limit: 5}));
@@ -27,7 +24,7 @@ export function DashboardContent({month}: {month?: string}) {
     transactionsQuery({page: 1, pageSize: 7, sort: '-date'})
   );
   const monthTransactions = useQuery(
-    transactionsQuery({month: currentMonthKey(), pageSize: 500})
+    transactionsQuery({month: monthKey, pageSize: 500})
   );
   const budgets = useQuery(budgetsQuery());
   const statements = useQuery(statementsQuery());
@@ -68,6 +65,7 @@ export function DashboardContent({month}: {month?: string}) {
         <ActiveBudgets
           data={budgets.data}
           transactions={monthTransactions.data?.items ?? []}
+          spendMonth={monthKey}
           isLoading={budgets.isLoading}
         />
         <LatestStatements

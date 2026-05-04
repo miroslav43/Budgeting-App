@@ -73,6 +73,14 @@ export interface CreateStatementResponse {
   uploadUrl: string;
 }
 
+/** GET /statements — paginated list (matches backend `StatementListResponse`). */
+export interface StatementListResponse {
+  items: Statement[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
 // ---------------------------------------------------------------------------
 // Transactions
 // ---------------------------------------------------------------------------
@@ -208,6 +216,14 @@ export interface Insight {
   metadataJson: Record<string, unknown>;
   dismissedAt: ISODateTime | null;
   createdAt: ISODateTime;
+}
+
+/** GET /insights — paginated (matches backend `InsightListResponse`). */
+export interface InsightListResponse {
+  items: Insight[];
+  total: number;
+  page: number;
+  pageSize: number;
 }
 
 // ---------------------------------------------------------------------------

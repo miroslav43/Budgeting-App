@@ -15,6 +15,7 @@ import {
   DialogTitle
 } from '@/components/ui/dialog';
 import {Button} from '@/components/ui/button';
+import {sanitizeForReactText} from '@/lib/utils';
 import {
   Select,
   SelectContent,
@@ -66,7 +67,7 @@ export function EditCategoryDialog({
         <DialogHeader>
           <DialogTitle>{t('title')}</DialogTitle>
           <DialogDescription>
-            {transaction?.merchantName ?? transaction?.description ?? ''}
+            {sanitizeForReactText(transaction?.merchantName ?? transaction?.description)}
           </DialogDescription>
         </DialogHeader>
         <div className="grid gap-2 py-2">

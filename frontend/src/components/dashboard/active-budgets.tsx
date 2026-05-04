@@ -2,7 +2,7 @@
 
 import {useLocale, useTranslations} from 'next-intl';
 import {AlertTriangle, ArrowRight} from 'lucide-react';
-import {formatCurrency, formatPercent} from '@/lib/format';
+import {formatCurrency, formatPercent, toFiniteNumber} from '@/lib/format';
 import {getCategoryLabel} from '@/lib/categories';
 import {Link} from '@/lib/i18n/navigation';
 import {
@@ -21,28 +21,33 @@ import type {Budget, Transaction} from '@/types';
 type Props = {
   data?: Budget[];
   transactions?: Transaction[];
+  /** `YYYY-MM` — must match the `month` filter used when loading `transactions` */
+  spendMonth: string;
   isLoading?: boolean;
 };
 
-function currentMonthKey(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-}
-
-function sumSpent(category: string, transactions: Transaction[]): number {
-  const month = currentMonthKey();
+function sumSpent(category: string, transactions: Transaction[], month: string): number {
   return transactions
     .filter(
       (tx) =>
         tx.category === category &&
         tx.type === 'expense' &&
+        !tx.ignored &&
         typeof tx.date === 'string' &&
         tx.date.startsWith(month)
     )
-    .reduce((acc, tx) => acc + Math.abs(tx.amount), 0);
+    .reduce((acc, tx) => {
+      const a = toFiniteNumber(tx.amount);
+      return acc + (a != null ? Math.abs(a) : 0);
+    }, 0);
 }
 
-export function ActiveBudgets({data, transactions = [], isLoading = false}: Props) {
+export function ActiveBudgets({
+  data,
+  transactions = [],
+  spendMonth,
+  isLoading = false
+}: Props) {
   const t = useTranslations('Dashboard');
   const tBudgets = useTranslations('Budgets.card');
   const tCat = useTranslations('Categories');
@@ -78,10 +83,10 @@ export function ActiveBudgets({data, transactions = [], isLoading = false}: Prop
         ) : (
           <ul className="space-y-4">
             {items.map((b) => {
-              const spent = sumSpent(b.category, transactions);
-              const pct = b.monthlyLimit > 0
-                ? Math.min(spent / b.monthlyLimit, 1.5)
-                : 0;
+              const spent = sumSpent(b.category, transactions, spendMonth);
+              const limit = toFiniteNumber(b.monthlyLimit) ?? 0;
+              const pct =
+                limit > 0 ? Math.min(spent / limit, 1.5) : 0;
               const warn = pct >= 0.8;
               return (
                 <li key={b.id} className="space-y-1.5">
@@ -96,7 +101,7 @@ export function ActiveBudgets({data, transactions = [], isLoading = false}: Prop
                       )}
                     >
                       {formatCurrency(spent, b.currency, locale)} /{' '}
-                      {formatCurrency(b.monthlyLimit, b.currency, locale)}
+                      {formatCurrency(limit, b.currency, locale)}
                     </p>
                   </div>
                   <Progress

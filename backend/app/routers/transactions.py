@@ -27,7 +27,7 @@ async def list_transactions(
     q: str | None = Query(default=None, max_length=120),
     sort: str = Query(default="date_desc"),
     page: int = Query(default=1, ge=1),
-    page_size: int = Query(default=50, ge=1, le=200),
+    page_size: int = Query(default=50, ge=1, le=1000),
     current_user: CurrentUser = Depends(get_current_user),
 ) -> TransactionListResponse:
     """List the user's transactions, with month/category/type/q filters and pagination."""

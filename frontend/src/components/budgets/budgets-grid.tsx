@@ -6,23 +6,22 @@ import {useTranslations} from 'next-intl';
 import {Plus, Wallet} from 'lucide-react';
 import {budgetsQuery} from '@/lib/api/queries/budgets';
 import {transactionsQuery} from '@/lib/api/queries/transactions';
+import {calendarMonthKey} from '@/lib/calendar-month';
 import type {Budget} from '@/types';
 import {Button} from '@/components/ui/button';
 import {Skeleton} from '@/components/ui/skeleton';
+import {Label} from '@/components/ui/label';
+import {Input} from '@/components/ui/input';
 import {BudgetCard} from '@/components/budgets/budget-card';
 import {BudgetFormDialog} from '@/components/budgets/budget-form-dialog';
-
-function currentMonthKey(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-}
 
 export function BudgetsGrid() {
   const t = useTranslations('Budgets');
   const tEmpty = useTranslations('Budgets.empty');
+  const [spendMonth, setSpendMonth] = useState(() => calendarMonthKey());
   const {data, isLoading} = useQuery(budgetsQuery());
   const transactions = useQuery(
-    transactionsQuery({month: currentMonthKey(), pageSize: 500})
+    transactionsQuery({month: spendMonth, pageSize: 500})
   );
   const [editing, setEditing] = useState<Budget | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -39,7 +38,20 @@ export function BudgetsGrid() {
 
   return (
     <>
-      <div className="flex items-center justify-end">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-end">
+        <div className="flex flex-col gap-1.5 sm:mr-auto">
+          <Label htmlFor="budget-spend-month" className="text-xs uppercase tracking-wider text-muted-foreground">
+            {t('spendMonth')}
+          </Label>
+          <Input
+            id="budget-spend-month"
+            type="month"
+            value={spendMonth}
+            onChange={(e) => setSpendMonth(e.target.value || calendarMonthKey())}
+            className="w-[180px]"
+          />
+          <p className="text-xs text-muted-foreground">{t('spendMonthHint')}</p>
+        </div>
         <Button onClick={openCreate} className="gap-2">
           <Plus className="h-4 w-4" />
           {t('addCTA')}
@@ -72,6 +84,7 @@ export function BudgetsGrid() {
             <BudgetCard
               key={b.id}
               budget={b}
+              spendMonth={spendMonth}
               transactions={transactions.data?.items ?? []}
               onEdit={openEdit}
             />

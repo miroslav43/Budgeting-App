@@ -1,6 +1,6 @@
 import {queryOptions} from '@tanstack/react-query';
 import {apiFetch} from '@/lib/api/fetcher';
-import type {Statement} from '@/types';
+import type {Statement, StatementListResponse} from '@/types';
 
 export const statementKeys = {
   all: ['statements'] as const,
@@ -12,7 +12,10 @@ export const statementKeys = {
 export const statementsQuery = () =>
   queryOptions({
     queryKey: statementKeys.list(),
-    queryFn: () => apiFetch<Statement[]>('/statements'),
+    queryFn: async () => {
+      const res = await apiFetch<StatementListResponse>('/statements');
+      return res.items;
+    },
     staleTime: 15_000,
     refetchInterval: (query) => {
       const data = query.state.data as Statement[] | undefined;

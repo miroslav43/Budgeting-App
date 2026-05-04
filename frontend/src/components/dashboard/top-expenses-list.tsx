@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/card';
 import {Skeleton} from '@/components/ui/skeleton';
 import type {Currency, TopExpenseItem} from '@/types';
+import {sanitizeForReactText} from '@/lib/utils';
 
 type Props = {
   data?: TopExpenseItem[];
@@ -58,7 +59,7 @@ export function TopExpensesList({
               >
                 <div className="min-w-0">
                   <p className="truncate text-sm font-medium">
-                    {tx.merchantName ?? tx.description ?? '—'}
+                    {sanitizeForReactText(tx.merchantName ?? tx.description) || '—'}
                   </p>
                   <p className="truncate text-xs text-muted-foreground">
                     {getCategoryLabel(tx.category ?? 'Other', tCat)} ·{' '}

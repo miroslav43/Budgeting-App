@@ -374,6 +374,8 @@
   "Budgets": {
     "title": "Bugete",
     "subtitle": "Setează limite lunare pe categorii și urmărește execuția lor.",
+    "spendMonth": "Luna pentru cheltuieli",
+    "spendMonthHint": "Barele folosesc doar cheltuielile din luna calendaristică aleasă. Alege aprilie dacă tranzacțiile Fuel sunt din aprilie.",
     "addCTA": "Buget nou",
     "form": {
       "title": "Buget nou",

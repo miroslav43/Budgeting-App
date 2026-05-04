@@ -4,6 +4,7 @@ import {useTranslations} from 'next-intl';
 import {Search, X} from 'lucide-react';
 import {CANONICAL_CATEGORIES, getCategoryLabel} from '@/lib/categories';
 import type {TransactionFilters as Filters} from '@/lib/api/queries/transactions';
+import {calendarMonthKey} from '@/lib/calendar-month';
 import {Input} from '@/components/ui/input';
 import {Label} from '@/components/ui/label';
 import {Button} from '@/components/ui/button';
@@ -22,27 +23,30 @@ type Props = {
 
 const ALL = '__all__';
 
-function currentMonthYM(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-}
-
 export function TransactionFiltersBar({filters, onChange}: Props) {
   const t = useTranslations('Transactions.filters');
   const tType = useTranslations('Transactions.type');
   const tCat = useTranslations('Categories');
-  const month = filters.month ?? currentMonthYM();
+  const month = filters.month ?? calendarMonthKey();
 
   function update<K extends keyof Filters>(key: K, value: Filters[K]) {
     onChange({...filters, [key]: value, page: 1});
   }
 
   function clear() {
-    onChange({page: 1, pageSize: filters.pageSize});
+    onChange({
+      page: 1,
+      pageSize: filters.pageSize,
+      sort: filters.sort,
+      month: calendarMonthKey()
+    });
   }
 
   const hasFilters = Boolean(
-    filters.category || filters.type || filters.q || filters.month
+    filters.category ||
+      filters.type ||
+      filters.q ||
+      (filters.month != null && filters.month !== calendarMonthKey())
   );
 
   return (

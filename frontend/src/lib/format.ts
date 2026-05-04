@@ -13,25 +13,43 @@ function bcp47(locale: string): string {
 }
 
 /**
+ * Coerce API money values (number or numeric string from Decimal JSON) to a finite number.
+ */
+export function toFiniteNumber(value: unknown): number | null {
+  if (value == null) return null;
+  if (typeof value === 'number') {
+    return Number.isFinite(value) ? value : null;
+  }
+  if (typeof value === 'string') {
+    const t = value.trim();
+    if (!t) return null;
+    const n = Number(t);
+    return Number.isFinite(n) ? n : null;
+  }
+  return null;
+}
+
+/**
  * Format a monetary amount with the proper currency symbol and locale.
  *
- * @param amount   numeric value, e.g. 1234.5
+ * @param amount   numeric value, e.g. 1234.5 (or string from JSON Decimal)
  * @param currency ISO 4217, e.g. "RON" | "EUR" | "USD"
  * @param locale   "ro" | "en"
  */
 export function formatCurrency(
-  amount: number,
+  amount: unknown,
   currency: string = 'RON',
   locale: string = 'ro'
 ): string {
-  if (!Number.isFinite(amount)) return '—';
+  const n = toFiniteNumber(amount);
+  if (n === null) return '—';
   return new Intl.NumberFormat(bcp47(locale), {
     style: 'currency',
     currency,
     currencyDisplay: 'symbol',
     minimumFractionDigits: 2,
     maximumFractionDigits: 2
-  }).format(amount);
+  }).format(n);
 }
 
 /**

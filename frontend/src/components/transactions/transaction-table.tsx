@@ -21,7 +21,7 @@ import {
 import {Skeleton} from '@/components/ui/skeleton';
 import {EditCategoryDialog} from '@/components/transactions/edit-category-dialog';
 import {ConfidenceIndicator} from '@/components/transactions/confidence-indicator';
-import {cn} from '@/lib/utils';
+import {cn, sanitizeForReactText} from '@/lib/utils';
 
 type Props = {
   filters: TransactionFilters;
@@ -96,11 +96,11 @@ export function TransactionTable({filters, onPageChange}: Props) {
                 <TableCell>
                   <div className="flex flex-col">
                     <span className="font-medium">
-                      {tx.merchantName ?? tx.description ?? '—'}
+                      {sanitizeForReactText(tx.merchantName ?? tx.description) || '—'}
                     </span>
                     {tx.merchantName && tx.description && (
                       <span className="truncate text-xs text-muted-foreground">
-                        {tx.description}
+                        {sanitizeForReactText(tx.description)}
                       </span>
                     )}
                   </div>

@@ -81,7 +81,7 @@ class TransactionFilters(APIBaseModel):
     q: str | None = Field(default=None, description="Search in description / merchant")
     sort: str = Field(default="date_desc")  # date_desc | date_asc | amount_desc | amount_asc
     page: int = Field(default=1, ge=1)
-    page_size: int = Field(default=50, ge=1, le=200)
+    page_size: int = Field(default=50, ge=1, le=1000)
 
 
 class TransactionListResponse(APIBaseModel):

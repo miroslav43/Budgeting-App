@@ -7,7 +7,7 @@ import {toast} from 'sonner';
 import {AlertTriangle, MoreHorizontal, Pencil, Trash2} from 'lucide-react';
 import {apiFetch} from '@/lib/api/fetcher';
 import {budgetKeys} from '@/lib/api/queries/budgets';
-import {formatCurrency, formatPercent} from '@/lib/format';
+import {formatCurrency, formatPercent, toFiniteNumber} from '@/lib/format';
 import {getCategoryLabel} from '@/lib/categories';
 import type {Budget, Transaction} from '@/types';
 import {Card, CardContent} from '@/components/ui/card';
@@ -23,29 +23,29 @@ import {cn} from '@/lib/utils';
 
 type Props = {
   budget: Budget;
+  /** `YYYY-MM` — calendar month for expense totals */
+  spendMonth: string;
   transactions?: Transaction[];
   onEdit: (b: Budget) => void;
 };
 
-function currentMonthKey(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-}
-
-function sumSpent(budget: Budget, transactions: Transaction[]): number {
-  const month = currentMonthKey();
+function sumSpent(budget: Budget, transactions: Transaction[], month: string): number {
   return transactions
     .filter(
       (tx) =>
         tx.category === budget.category &&
         tx.type === 'expense' &&
+        !tx.ignored &&
         typeof tx.date === 'string' &&
         tx.date.startsWith(month)
     )
-    .reduce((acc, tx) => acc + Math.abs(tx.amount), 0);
+    .reduce((acc, tx) => {
+      const a = toFiniteNumber(tx.amount);
+      return acc + (a != null ? Math.abs(a) : 0);
+    }, 0);
 }
 
-export function BudgetCard({budget, transactions = [], onEdit}: Props) {
+export function BudgetCard({budget, spendMonth, transactions = [], onEdit}: Props) {
   const t = useTranslations('Budgets.card');
   const tBudgets = useTranslations('Budgets');
   const tCommon = useTranslations('Common');
@@ -67,9 +67,10 @@ export function BudgetCard({budget, transactions = [], onEdit}: Props) {
     onSettled: () => setBusy(false)
   });
 
-  const spent = sumSpent(budget, transactions);
-  const remaining = Math.max(budget.monthlyLimit - spent, 0);
-  const pct = budget.monthlyLimit > 0 ? spent / budget.monthlyLimit : 0;
+  const spent = sumSpent(budget, transactions, spendMonth);
+  const limit = toFiniteNumber(budget.monthlyLimit) ?? 0;
+  const remaining = Math.max(limit - spent, 0);
+  const pct = limit > 0 ? spent / limit : 0;
   const overBudget = pct > 1;
   const warn = pct >= 0.8;
   const pctClamped = Math.min(pct * 100, 100);
@@ -83,7 +84,7 @@ export function BudgetCard({budget, transactions = [], onEdit}: Props) {
               {getCategoryLabel(budget.category, tCat)}
             </p>
             <p className="mt-0.5 text-xs text-muted-foreground">
-              {formatCurrency(budget.monthlyLimit, budget.currency, locale)}
+              {formatCurrency(limit, budget.currency, locale)}
               {' / '}
               {locale === 'ro' ? 'lună' : 'month'}
             </p>
@@ -161,7 +162,7 @@ export function BudgetCard({budget, transactions = [], onEdit}: Props) {
             <span>
               {overBudget
                 ? t('overBudget', {
-                    amount: formatCurrency(spent - budget.monthlyLimit, budget.currency, locale)
+                    amount: formatCurrency(spent - limit, budget.currency, locale)
                   })
                 : t('warning')}
             </span>

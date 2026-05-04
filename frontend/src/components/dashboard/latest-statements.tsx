@@ -57,7 +57,7 @@ export function LatestStatements({data, isLoading = false}: Props) {
             {items.map((s) => (
               <li key={s.id}>
                 <Link
-                  href={{pathname: '/dashboard/statements/[id]', params: {id: s.id}}}
+                  href={`/dashboard/statements/${s.id}`}
                   className="flex items-center gap-3 py-3 transition-colors hover:bg-muted/40"
                 >
                   <span className="inline-flex h-9 w-9 flex-none items-center justify-center rounded-md border border-border/60 bg-muted/40 text-muted-foreground">

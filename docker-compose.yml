@@ -1,0 +1,22 @@
+# =============================================================================
+# AI Personal Finance Dashboard
+#
+# This file is OPTIONAL. The primary database is Supabase (cloud or local CLI).
+# This compose file is here as a placeholder for future local services
+# (Redis if Celery/RQ is introduced post-MVP).
+#
+# To start Supabase locally, use the Supabase CLI: `supabase start`.
+# =============================================================================
+
+# Uncomment to enable Redis once Celery/RQ is introduced (post-MVP).
+# services:
+#   redis:
+#     image: redis:7-alpine
+#     restart: unless-stopped
+#     ports:
+#       - "6379:6379"
+#     volumes:
+#       - redis-data:/data
+#
+# volumes:
+#   redis-data:

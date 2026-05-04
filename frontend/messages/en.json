@@ -1,0 +1,571 @@
+{
+  "Common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "loading": "Loading...",
+    "retry": "Retry",
+    "search": "Search",
+    "back": "Back",
+    "continue": "Continue",
+    "learnMore": "Learn more",
+    "getStarted": "Get started",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "signOut": "Sign out"
+  },
+
+  "Marketing": {
+    "Nav": {
+      "home": "Home",
+      "features": "Features",
+      "pricing": "Pricing",
+      "about": "About",
+      "contact": "Contact",
+      "signIn": "Sign in",
+      "signUp": "Get started"
+    },
+    "Hero": {
+      "titleA": "Your finances,",
+      "titleB": "explained by AI",
+      "subtitle": "Upload your bank statement and get a clear picture of your spending in seconds, with personalized budgets and concrete recommendations to grow your savings.",
+      "ctaPrimary": "Get started for free",
+      "ctaSecondary": "See how it works"
+    },
+    "Problem": {
+      "title": "Money disappears and you don't know where",
+      "body": "Bank statements are long, categories are missing, and at the end of every month you're left with the impression you spent more than you should have. Traditional apps ask you to enter every transaction by hand - time you don't have.",
+      "point1": "Transactions hard to read, harder to organize",
+      "point2": "Inconsistent categories across different banks",
+      "point3": "Zero context about what your numbers actually mean"
+    },
+    "Solution": {
+      "title": "A financial assistant that works for you",
+      "body": "AI reads your statement, recognizes merchants, classifies every expense correctly, and turns numbers into decisions you can act on today. You see the result - the app does the heavy lifting.",
+      "point1": "Automatic extraction from PDF",
+      "point2": "AI categorization with 95%+ accuracy",
+      "point3": "Monthly insights written in plain language"
+    },
+    "HowItWorks": {
+      "title": "Three steps to financial clarity",
+      "step1Title": "Upload your statement",
+      "step1Body": "Send the PDF directly from your bank's app. We support every major Romanian bank.",
+      "step2Title": "AI analyzes everything",
+      "step2Body": "In seconds, every transaction is recognized, categorized and verified automatically. Nothing to do manually.",
+      "step3Title": "Make informed decisions",
+      "step3Body": "See where your money goes, get personalized budgets, and concrete recommendations for next month."
+    },
+    "Features": {
+      "title": "Everything you need to manage your money",
+      "subtitle": "Premium features built for serious users.",
+      "item1Title": "PDF import",
+      "item1Body": "Statements from any bank, no manual entry. OCR for scanned documents.",
+      "item2Title": "AI categorization",
+      "item2Body": "An algorithm trained on Romanian merchants. Learns from every correction you make.",
+      "item3Title": "Smart budgets",
+      "item3Body": "Set limits per category and get alerts before you exceed them.",
+      "item4Title": "Financial goals",
+      "item4Body": "Track savings for vacation, a house, or emergencies, with realistic forecasts.",
+      "item5Title": "Monthly reports",
+      "item5Body": "AI-written narrative summary, with month-over-month evolution and detected anomalies.",
+      "item6Title": "Multilingual",
+      "item6Body": "Works natively in Romanian and English, with configurable currency.",
+      "item7Title": "Privacy by design",
+      "item7Body": "Your data stays encrypted, isolated per account, and is never used for training."
+    },
+    "Security": {
+      "title": "Your data, protected with bank-grade standards",
+      "body": "We use end-to-end encryption, secure session authentication, and strict per-user data isolation. We don't sell information, we don't train models on your statements, and you can delete your account along with the entire history at any time."
+    },
+    "Pricing": {
+      "title": "Simple pricing, no surprises",
+      "subtitle": "Start free. Upgrade when you're ready.",
+      "perMonth": "/month",
+      "free": {
+        "name": "Free",
+        "price": "0 RON",
+        "description": "For those who want to try",
+        "feature1": "1 bank statement per month",
+        "feature2": "Automatic categorization",
+        "feature3": "Basic dashboard",
+        "feature4": "Email support",
+        "cta": "Get started free"
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "39 RON",
+        "description": "For serious users",
+        "feature1": "Unlimited statements",
+        "feature2": "Budgets and goals",
+        "feature3": "AI monthly reports",
+        "feature4": "Personalized insights",
+        "feature5": "CSV / Excel export",
+        "feature6": "Priority support",
+        "cta": "Choose Pro"
+      },
+      "plus": {
+        "name": "Plus",
+        "price": "89 RON",
+        "description": "For families and entrepreneurs",
+        "feature1": "Everything in Pro",
+        "feature2": "Multiple bank accounts",
+        "feature3": "Custom categories",
+        "feature4": "Detailed yearly reports",
+        "feature5": "API access",
+        "feature6": "Dedicated support",
+        "cta": "Choose Plus"
+      }
+    },
+    "About": {
+      "title": "We build honest financial tools",
+      "body": "We're a small team from Romania, frustrated by banking apps that show numbers without explaining anything. We started this product because we want to understand our own spending - and we figured maybe you want the same.",
+      "mission": "Our mission is simple: turn raw financial data into decisions you can make with confidence. No ads, no data selling, no jargon."
+    },
+    "Contact": {
+      "title": "Let's talk",
+      "body": "Questions, ideas, feedback - we read them gladly and reply personally.",
+      "email": "contact@finance-app.ro",
+      "subjectPlaceholder": "Subject",
+      "messagePlaceholder": "Your message",
+      "send": "Send message",
+      "successTitle": "Message sent",
+      "successBody": "We'll reply within 24 business hours."
+    },
+    "FAQ": {
+      "title": "Frequently asked questions",
+      "q1": "Which banks are supported?",
+      "a1": "All major Romanian banks - BCR, BRD, ING, Raiffeisen, BT, UniCredit, Revolut and others. PDF statements are processed automatically.",
+      "q2": "Is my data safe?",
+      "a2": "Yes. We use TLS 1.3 in transit, encryption at rest, per-user database isolation, and we never use your information to train models.",
+      "q3": "Can I cancel anytime?",
+      "a3": "Yes, no questions asked. Cancel from your account and delete your data with one click.",
+      "q4": "How accurate is categorization?",
+      "a4": "Over 95% for common Romanian merchants. You can correct any transaction and the AI learns from your corrections.",
+      "q5": "Do you have a mobile app?",
+      "a5": "The web version is fully responsive and works on any phone. A native iOS and Android app is in the works."
+    },
+    "Footer": {
+      "tagline": "AI for your personal finances.",
+      "product": "Product",
+      "company": "Company",
+      "legal": "Legal",
+      "copyright": "© 2026 Finance App. All rights reserved."
+    }
+  },
+
+  "Header": {
+    "features": "Features",
+    "pricing": "Pricing",
+    "about": "About",
+    "contact": "Contact",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "dashboard": "Dashboard",
+    "signOut": "Sign out"
+  },
+
+  "Footer": {
+    "rights": "All rights reserved",
+    "privacy": "Privacy",
+    "terms": "Terms"
+  },
+
+  "Login": {
+    "title": "Sign in",
+    "subtitle": "Welcome back. Enter your details to continue.",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in...",
+    "forgotPassword": "Forgot password?",
+    "noAccount": "No account yet?",
+    "signupCTA": "Create one for free",
+    "errors": {
+      "invalid": "Invalid email or password. Please try again.",
+      "network": "Connection trouble. Check your internet and retry.",
+      "tooManyAttempts": "Too many attempts. Please wait a few minutes."
+    }
+  },
+
+  "Signup": {
+    "title": "Create an account",
+    "subtitle": "Start free. No card, no commitment.",
+    "fullName": "Full name",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters, including one uppercase letter and one number.",
+    "submit": "Create account",
+    "submitting": "Creating account...",
+    "agree": "I agree to the",
+    "termsLink": "Terms",
+    "and": "and",
+    "privacyLink": "Privacy Policy",
+    "haveAccount": "Already have an account?",
+    "loginCTA": "Sign in",
+    "errors": {
+      "emailTaken": "An account with this email already exists.",
+      "weakPassword": "Your password doesn't meet the security requirements.",
+      "invalidEmail": "Email address is not valid.",
+      "termsRequired": "You must accept the terms to continue."
+    },
+    "success": {
+      "title": "Account created",
+      "body": "We sent you a confirmation email. Check your inbox and click the link to activate your account."
+    }
+  },
+
+  "ForgotPassword": {
+    "title": "Reset password",
+    "body": "Enter the email you registered with and we'll send you a link to set a new password.",
+    "email": "Email",
+    "submit": "Send link",
+    "submitting": "Sending...",
+    "sent": {
+      "title": "Check your email",
+      "body": "If an account exists for this email, you've received a reset link. The link is valid for one hour."
+    },
+    "backToLogin": "Back to sign in"
+  },
+
+  "ResetPassword": {
+    "title": "Set a new password",
+    "subtitle": "Choose a password you don't use anywhere else.",
+    "password": "New password",
+    "confirmPassword": "Confirm password",
+    "passwordMismatch": "Passwords don't match.",
+    "submit": "Save password",
+    "submitting": "Saving...",
+    "success": "Password updated. You can now sign in with your new password."
+  },
+
+  "Sidebar": {
+    "dashboard": "Dashboard",
+    "upload": "Upload statement",
+    "statements": "Statements",
+    "transactions": "Transactions",
+    "budgets": "Budgets",
+    "goals": "Goals",
+    "insights": "Insights",
+    "reports": "Reports",
+    "settings": "Settings",
+    "account": "Account"
+  },
+
+  "Dashboard": {
+    "title": "Dashboard",
+    "welcome": "Hi, {name}",
+    "welcomeNoName": "Welcome",
+    "subtitle": "Here's a quick look at your finances for the current month.",
+    "totalIncome": "Total income",
+    "totalExpenses": "Total expenses",
+    "netBalance": "Net balance",
+    "savingsRate": "Savings rate",
+    "spendingByCategory": "Spending by category",
+    "monthlyTrend": "Monthly trend",
+    "incomeVsExpenses": "Income vs. expenses",
+    "topExpenses": "Top expenses",
+    "recentTransactions": "Recent transactions",
+    "activeBudgets": "Active budgets",
+    "latestStatements": "Latest statements",
+    "viewAll": "View all",
+    "noChange": "No change",
+    "vsLastMonth": "vs. last month",
+    "emptyState": {
+      "title": "Start by uploading a bank statement",
+      "body": "Send your first PDF statement and you'll see all expenses organized automatically in seconds.",
+      "cta": "Upload statement"
+    }
+  },
+
+  "Statements": {
+    "title": "Bank statements",
+    "subtitle": "All uploaded statements and their processing status.",
+    "uploadCTA": "Upload new statement",
+    "table": {
+      "filename": "Document",
+      "status": "Status",
+      "uploadedAt": "Uploaded",
+      "processedAt": "Processed",
+      "transactions": "Transactions",
+      "actions": "Actions"
+    },
+    "statusLabel": {
+      "uploaded": "Uploaded",
+      "processing": "Processing",
+      "processed": "Processed",
+      "failed": "Failed",
+      "requires_ocr": "Requires OCR"
+    },
+    "processingPhase": {
+      "downloading": "Downloading file",
+      "extracting_text": "Extracting text",
+      "ai_extracting": "AI analyzing transactions",
+      "persisting": "Saving data",
+      "categorizing": "Categorizing transactions"
+    },
+    "retry": "Retry processing",
+    "view": "View transactions",
+    "delete": "Delete statement",
+    "deleteConfirm": "Are you sure you want to delete this statement? All associated transactions will be permanently removed.",
+    "deleteConfirmAction": "Yes, delete",
+    "empty": {
+      "title": "No statements uploaded",
+      "body": "Send your first PDF statement to see detailed analytics.",
+      "cta": "Upload first statement"
+    },
+    "uploadDialog": {
+      "title": "Upload a new statement",
+      "body": "Drop your PDF here or click to browse.",
+      "dropping": "Release to upload",
+      "browse": "Browse files",
+      "maxSize": "Max 10 MB",
+      "onlyPdf": "PDF files only",
+      "uploading": "Uploading...",
+      "successTitle": "File uploaded",
+      "successBody": "Processing will begin in a few seconds."
+    }
+  },
+
+  "Transactions": {
+    "title": "Transactions",
+    "subtitle": "View, filter, and adjust all your transactions.",
+    "filters": {
+      "month": "Month",
+      "category": "Category",
+      "type": "Type",
+      "search": "Search by description or merchant",
+      "all": "All",
+      "income": "Income",
+      "expense": "Expense",
+      "clear": "Reset filters"
+    },
+    "table": {
+      "date": "Date",
+      "description": "Description",
+      "merchant": "Merchant",
+      "amount": "Amount",
+      "category": "Category",
+      "type": "Type",
+      "confidence": "Confidence",
+      "actions": "Actions"
+    },
+    "type": {
+      "income": "Income",
+      "expense": "Expense"
+    },
+    "editCategory": {
+      "title": "Change category",
+      "body": "Pick a new category for this transaction. The AI will learn from your correction.",
+      "save": "Save category"
+    },
+    "ignore": "Ignore transaction",
+    "unignore": "Restore transaction",
+    "ignoredBadge": "Ignored",
+    "deleteConfirm": "Delete this transaction? This action is permanent.",
+    "empty": {
+      "title": "No transactions found",
+      "body": "Adjust your filters or upload a statement to populate the list.",
+      "cta": "Upload statement"
+    }
+  },
+
+  "Budgets": {
+    "title": "Budgets",
+    "subtitle": "Set monthly limits per category and track their execution.",
+    "addCTA": "New budget",
+    "form": {
+      "title": "New budget",
+      "editTitle": "Edit budget",
+      "category": "Category",
+      "categoryPlaceholder": "Pick a category",
+      "monthlyLimit": "Monthly limit",
+      "currency": "Currency",
+      "save": "Save budget"
+    },
+    "card": {
+      "spent": "spent",
+      "of": "of",
+      "remaining": "Remaining",
+      "overBudget": "Over by {amount}",
+      "onTrack": "On track",
+      "warning": "Almost over"
+    },
+    "deleteConfirm": "Delete this budget? Transaction history stays unchanged.",
+    "empty": {
+      "title": "No budgets set",
+      "body": "Set a limit for a category and get alerts before you exceed it.",
+      "cta": "Create first budget"
+    }
+  },
+
+  "Goals": {
+    "title": "Financial goals",
+    "subtitle": "Track savings for the things that really matter.",
+    "addCTA": "New goal",
+    "form": {
+      "title": "Title",
+      "titlePlaceholder": "e.g. Vacation, House down payment, Emergency fund",
+      "description": "Description (optional)",
+      "targetAmount": "Target amount",
+      "currentAmount": "Current amount",
+      "deadline": "Deadline",
+      "currency": "Currency",
+      "save": "Save goal"
+    },
+    "card": {
+      "progress": "Progress",
+      "deadline": "Deadline",
+      "daysLeft": "{days} days left",
+      "overdue": "Overdue",
+      "completed": "Completed",
+      "saved": "Saved",
+      "remaining": "Still needed"
+    },
+    "deleteConfirm": "Delete this goal? This action cannot be undone.",
+    "empty": {
+      "title": "No goals yet",
+      "body": "Set a financial goal and track progress week by week.",
+      "cta": "Create first goal"
+    }
+  },
+
+  "Insights": {
+    "title": "AI insights",
+    "subtitle": "Personalized observations about your finances, generated weekly.",
+    "severity": {
+      "info": "Info",
+      "warning": "Warning",
+      "critical": "Important"
+    },
+    "type": {
+      "forecast": "Forecast",
+      "alert": "Alert",
+      "recommendation": "Recommendation",
+      "report": "Report",
+      "spending_pattern": "Spending pattern",
+      "anomaly": "Anomaly",
+      "goal_progress": "Goal progress"
+    },
+    "dismiss": "Dismiss",
+    "generate": "Generate new insights",
+    "generating": "Analyzing...",
+    "empty": {
+      "title": "No insights yet",
+      "body": "Upload more statements so the AI can identify relevant patterns."
+    }
+  },
+
+  "Reports": {
+    "title": "Reports",
+    "subtitle": "AI-written narrative summary, historical evolution, and concrete recommendations.",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "monthSelector": "Pick month",
+    "yearSelector": "Pick year",
+    "summary": "Summary",
+    "totalIncome": "Total income",
+    "totalExpenses": "Total expenses",
+    "savedAmount": "Amount saved",
+    "savingsRate": "Savings rate",
+    "topCategories": "Top categories",
+    "topExpenses": "Top expenses",
+    "mom": "vs. last month",
+    "yoy": "vs. last year",
+    "narrative": "AI analysis",
+    "recommendations": "Recommendations for next month",
+    "noData": "Not enough data for this period.",
+    "generate": "Generate report",
+    "generating": "Generating report..."
+  },
+
+  "Settings": {
+    "title": "Settings",
+    "subtitle": "Manage your account, preferences, and security.",
+    "tabs": {
+      "profile": "Profile",
+      "password": "Password",
+      "account": "Account"
+    },
+    "profile": {
+      "title": "Profile information",
+      "fullName": "Full name",
+      "email": "Email",
+      "emailHint": "Email cannot be changed. Contact support if you need help.",
+      "preferredLanguage": "Preferred language",
+      "defaultCurrency": "Default currency",
+      "save": "Save changes"
+    },
+    "password": {
+      "title": "Change password",
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "Confirm new password",
+      "save": "Update password",
+      "mismatch": "New passwords don't match."
+    },
+    "account": {
+      "title": "Danger zone",
+      "body": "Account deletion is permanent. All your data, including statements, transactions, budgets, and goals, will be irreversibly removed.",
+      "delete": "Delete account",
+      "deleteConfirm": "Type \"DELETE\" to confirm account deletion.",
+      "deleteConfirmKeyword": "DELETE",
+      "deleteConfirmAction": "Yes, delete account"
+    }
+  },
+
+  "Categories": {
+    "Food & Groceries": "Food & Groceries",
+    "Restaurants & Cafes": "Restaurants & Cafes",
+    "Transport": "Transport",
+    "Fuel": "Fuel",
+    "Shopping": "Shopping",
+    "Entertainment": "Entertainment",
+    "Subscriptions": "Subscriptions",
+    "Utilities": "Utilities",
+    "Rent / Mortgage": "Rent / Mortgage",
+    "Healthcare": "Healthcare",
+    "Education": "Education",
+    "Travel": "Travel",
+    "Income": "Income",
+    "Transfers": "Transfers",
+    "Cash Withdrawal": "Cash withdrawal",
+    "Other": "Other"
+  },
+
+  "StatementStatus": {
+    "uploaded": "Uploaded",
+    "processing": "Processing",
+    "processed": "Processed",
+    "failed": "Failed",
+    "requires_ocr": "Requires OCR"
+  },
+
+  "Errors": {
+    "generic": "Something went wrong. Please try again in a moment.",
+    "unauthorized": "Your session has expired. Please sign in again to continue.",
+    "notFound": "The resource you're looking for doesn't exist or was removed.",
+    "validation": "Check your input and try again.",
+    "network": "Connection trouble. Check your internet.",
+    "fileSize": "File exceeds the 10 MB limit.",
+    "fileType": "Only PDF files are accepted.",
+    "ocrRequired": "This statement requires OCR. Processing may take longer.",
+    "processingFailed": "Processing failed. Please retry or contact support."
+  },
+
+  "Toasts": {
+    "saved": "Changes saved",
+    "deleted": "Item deleted",
+    "uploaded": "File uploaded",
+    "error": "Something went wrong",
+    "retry": "Retrying...",
+    "categoryUpdated": "Category updated",
+    "transactionIgnored": "Transaction ignored",
+    "transactionRestored": "Transaction restored",
+    "budgetCreated": "Budget created",
+    "goalCreated": "Goal created",
+    "passwordUpdated": "Password updated",
+    "profileUpdated": "Profile updated"
+  }
+}

@@ -1,0 +1,571 @@
+{
+  "Common": {
+    "save": "Salvează",
+    "cancel": "Anulează",
+    "delete": "Șterge",
+    "edit": "Editează",
+    "close": "Închide",
+    "loading": "Se încarcă...",
+    "retry": "Reîncearcă",
+    "search": "Caută",
+    "back": "Înapoi",
+    "continue": "Continuă",
+    "learnMore": "Află mai multe",
+    "getStarted": "Începe acum",
+    "signIn": "Conectare",
+    "signUp": "Cont nou",
+    "signOut": "Deconectare"
+  },
+
+  "Marketing": {
+    "Nav": {
+      "home": "Acasă",
+      "features": "Funcționalități",
+      "pricing": "Prețuri",
+      "about": "Despre noi",
+      "contact": "Contact",
+      "signIn": "Conectare",
+      "signUp": "Începe gratuit"
+    },
+    "Hero": {
+      "titleA": "Finanțele tale,",
+      "titleB": "explicate de inteligență artificială",
+      "subtitle": "Încarcă extrasul bancar și obține în câteva secunde o imagine clară a cheltuielilor, bugete personalizate și recomandări precise pentru a-ți crește economiile.",
+      "ctaPrimary": "Începe gratuit",
+      "ctaSecondary": "Vezi cum funcționează"
+    },
+    "Problem": {
+      "title": "Banii dispar și nu știi unde",
+      "body": "Extrasele bancare sunt lungi, categoriile lipsesc, iar la sfârșitul lunii rămâi cu impresia că ai cheltuit mai mult decât ar fi trebuit. Aplicațiile clasice îți cer să introduci manual fiecare tranzacție - timp pe care nu îl ai.",
+      "point1": "Tranzacții greu de citit, greu de organizat",
+      "point2": "Categorii inconsistente între bănci diferite",
+      "point3": "Niciun context despre ce înseamnă cifrele tale"
+    },
+    "Solution": {
+      "title": "Un asistent financiar care lucrează pentru tine",
+      "body": "Inteligența artificială citește extrasul, recunoaște comercianții, încadrează corect fiecare cheltuială și transformă cifrele în decizii pe care le poți lua astăzi. Tu vezi rezultatul - aplicația face munca grea.",
+      "point1": "Extragere automată din PDF",
+      "point2": "Categorisire cu AI, peste 95% precizie",
+      "point3": "Insight-uri lunare scrise în cuvinte clare"
+    },
+    "HowItWorks": {
+      "title": "Trei pași către claritate financiară",
+      "step1Title": "Încarci extrasul",
+      "step1Body": "Trimite PDF-ul direct din aplicația băncii tale. Acceptăm extrase de la toate băncile importante din România.",
+      "step2Title": "AI-ul analizează totul",
+      "step2Body": "În câteva secunde, fiecare tranzacție este recunoscută, categorisată și verificată automat. Nimic de făcut manual.",
+      "step3Title": "Iei decizii informate",
+      "step3Body": "Vezi unde merg banii, primești bugete personalizate și recomandări concrete pentru luna următoare."
+    },
+    "Features": {
+      "title": "Tot ce ai nevoie pentru a-ți gestiona banii",
+      "subtitle": "Funcționalități premium, gândite pentru utilizatori serioși.",
+      "item1Title": "Importare din PDF",
+      "item1Body": "Extrase de la orice bancă, fără introducere manuală. OCR pentru documentele scanate.",
+      "item2Title": "Categorisire AI",
+      "item2Body": "Algoritm antrenat pe comercianții din România. Învață din fiecare corectură pe care o faci.",
+      "item3Title": "Bugete inteligente",
+      "item3Body": "Stabilește limite pe categorii și primești alerte înainte să le depășești.",
+      "item4Title": "Obiective financiare",
+      "item4Body": "Urmărește economiile pentru concediu, casă sau urgențe, cu prognoze realiste.",
+      "item5Title": "Rapoarte lunare",
+      "item5Body": "Sumar narativ scris de AI, cu evoluție față de luna trecută și anomalii detectate.",
+      "item6Title": "Multilingv",
+      "item6Body": "Funcționează nativ în română și engleză, cu valută configurabilă.",
+      "item7Title": "Confidențialitate by design",
+      "item7Body": "Datele tale rămân criptate, izolate per cont, niciodată folosite pentru antrenare."
+    },
+    "Security": {
+      "title": "Datele tale, protejate cu standardele băncilor",
+      "body": "Folosim criptare end-to-end, autentificare cu sesiuni securizate și izolare strictă a datelor între utilizatori. Nu vindem informații, nu antrenăm modele pe extrasele tale și putem șterge contul împreună cu tot istoricul în orice moment."
+    },
+    "Pricing": {
+      "title": "Prețuri simple, fără surprize",
+      "subtitle": "Începe gratuit. Treci la plan plătit când ești pregătit.",
+      "perMonth": "/lună",
+      "free": {
+        "name": "Gratuit",
+        "price": "0 RON",
+        "description": "Pentru cei care vor să încerce",
+        "feature1": "1 extras bancar pe lună",
+        "feature2": "Categorisire automată",
+        "feature3": "Tablou de bord de bază",
+        "feature4": "Suport pe email",
+        "cta": "Începe gratuit"
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "39 RON",
+        "description": "Pentru utilizatori serioși",
+        "feature1": "Extrase nelimitate",
+        "feature2": "Bugete și obiective",
+        "feature3": "Rapoarte lunare cu AI",
+        "feature4": "Insight-uri personalizate",
+        "feature5": "Export CSV / Excel",
+        "feature6": "Suport prioritar",
+        "cta": "Alege Pro"
+      },
+      "plus": {
+        "name": "Plus",
+        "price": "89 RON",
+        "description": "Pentru familii și antreprenori",
+        "feature1": "Tot din planul Pro",
+        "feature2": "Mai multe conturi bancare",
+        "feature3": "Categorii personalizate",
+        "feature4": "Rapoarte anuale detaliate",
+        "feature5": "Acces API",
+        "feature6": "Suport dedicat",
+        "cta": "Alege Plus"
+      }
+    },
+    "About": {
+      "title": "Construim instrumente financiare onesti",
+      "body": "Suntem o echipă mică din România, frustrată de aplicațiile bancare care arată cifre fără să spună nimic. Am pornit acest produs pentru că vrem să ne înțelegem propriile cheltuieli - și ne-am gândit că poate vrei și tu același lucru.",
+      "mission": "Misiunea noastră este simplă: să transformăm datele financiare brute în decizii pe care le poți lua cu încredere. Fără reclame, fără vânzare de date, fără jargon."
+    },
+    "Contact": {
+      "title": "Hai să vorbim",
+      "body": "Întrebări, idei, feedback - te citim cu plăcere și răspundem personal.",
+      "email": "contact@finance-app.ro",
+      "subjectPlaceholder": "Subiect",
+      "messagePlaceholder": "Mesajul tău",
+      "send": "Trimite mesaj",
+      "successTitle": "Mesajul a fost trimis",
+      "successBody": "Îți răspundem în maxim 24 de ore lucrătoare."
+    },
+    "FAQ": {
+      "title": "Întrebări frecvente",
+      "q1": "Ce bănci sunt acceptate?",
+      "a1": "Toate băncile importante din România - BCR, BRD, ING, Raiffeisen, BT, UniCredit, Revolut și altele. Extrasele PDF sunt procesate automat.",
+      "q2": "Datele mele sunt în siguranță?",
+      "a2": "Da. Folosim criptare TLS 1.3 în tranzit, criptare la rest, izolare per utilizator în baza de date și nu folosim niciodată informațiile tale pentru antrenarea modelelor.",
+      "q3": "Pot anula oricând?",
+      "a3": "Da, fără întrebări. Anulezi din contul tău și ștergi datele cu un singur click.",
+      "q4": "Cât de precisă este categorisirea?",
+      "a4": "Peste 95% pentru comercianții uzuali din România. Poți corecta orice tranzacție și AI-ul învață din corecturile tale.",
+      "q5": "Aveți aplicație mobilă?",
+      "a5": "Versiunea web este complet responsive și funcționează pe orice telefon. Aplicația nativă pentru iOS și Android este în lucru."
+    },
+    "Footer": {
+      "tagline": "Inteligența artificială pentru finanțele tale personale.",
+      "product": "Produs",
+      "company": "Companie",
+      "legal": "Legal",
+      "copyright": "© 2026 Finance App. Toate drepturile rezervate."
+    }
+  },
+
+  "Header": {
+    "features": "Funcționalități",
+    "pricing": "Prețuri",
+    "about": "Despre",
+    "contact": "Contact",
+    "signIn": "Conectare",
+    "signUp": "Cont nou",
+    "dashboard": "Tablou de bord",
+    "signOut": "Deconectare"
+  },
+
+  "Footer": {
+    "rights": "Toate drepturile rezervate",
+    "privacy": "Confidențialitate",
+    "terms": "Termeni și condiții"
+  },
+
+  "Login": {
+    "title": "Conectare",
+    "subtitle": "Bine ai revenit. Introdu datele tale pentru a continua.",
+    "email": "Email",
+    "password": "Parolă",
+    "submit": "Intră în cont",
+    "submitting": "Se conectează...",
+    "forgotPassword": "Ai uitat parola?",
+    "noAccount": "Nu ai cont?",
+    "signupCTA": "Creează unul gratuit",
+    "errors": {
+      "invalid": "Email sau parolă incorecte. Încearcă din nou.",
+      "network": "Probleme de conexiune. Verifică internetul și reîncearcă.",
+      "tooManyAttempts": "Prea multe încercări. Așteaptă câteva minute."
+    }
+  },
+
+  "Signup": {
+    "title": "Creează un cont",
+    "subtitle": "Începi gratuit. Fără card, fără angajament.",
+    "fullName": "Nume complet",
+    "email": "Email",
+    "password": "Parolă",
+    "passwordHint": "Minim 8 caractere, cu o literă mare și o cifră.",
+    "submit": "Creează cont",
+    "submitting": "Se creează contul...",
+    "agree": "Sunt de acord cu",
+    "termsLink": "Termenii",
+    "and": "și",
+    "privacyLink": "Politica de confidențialitate",
+    "haveAccount": "Ai deja cont?",
+    "loginCTA": "Conectează-te",
+    "errors": {
+      "emailTaken": "Există deja un cont cu acest email.",
+      "weakPassword": "Parola nu îndeplinește cerințele de securitate.",
+      "invalidEmail": "Adresa de email nu este validă.",
+      "termsRequired": "Trebuie să accepți termenii pentru a continua."
+    },
+    "success": {
+      "title": "Cont creat cu succes",
+      "body": "Ți-am trimis un email de confirmare. Verifică inbox-ul și apasă pe link pentru a-ți activa contul."
+    }
+  },
+
+  "ForgotPassword": {
+    "title": "Resetare parolă",
+    "body": "Introdu email-ul cu care te-ai înregistrat și îți trimitem un link pentru a-ți seta o parolă nouă.",
+    "email": "Email",
+    "submit": "Trimite link",
+    "submitting": "Se trimite...",
+    "sent": {
+      "title": "Verifică-ți emailul",
+      "body": "Dacă există un cont cu acest email, ai primit un link de resetare. Link-ul este valabil o oră."
+    },
+    "backToLogin": "Înapoi la conectare"
+  },
+
+  "ResetPassword": {
+    "title": "Setează parolă nouă",
+    "subtitle": "Alege o parolă pe care nu o folosești în altă parte.",
+    "password": "Parolă nouă",
+    "confirmPassword": "Confirmă parola",
+    "passwordMismatch": "Parolele nu coincid.",
+    "submit": "Salvează parola",
+    "submitting": "Se salvează...",
+    "success": "Parola a fost actualizată. Te poți conecta acum cu noua parolă."
+  },
+
+  "Sidebar": {
+    "dashboard": "Tablou de bord",
+    "upload": "Încărcare extras",
+    "statements": "Extrase",
+    "transactions": "Tranzacții",
+    "budgets": "Bugete",
+    "goals": "Obiective",
+    "insights": "Insight-uri",
+    "reports": "Rapoarte",
+    "settings": "Setări",
+    "account": "Cont"
+  },
+
+  "Dashboard": {
+    "title": "Tablou de bord",
+    "welcome": "Bună, {name}",
+    "welcomeNoName": "Bun venit",
+    "subtitle": "Iată o privire rapidă asupra finanțelor tale pentru luna curentă.",
+    "totalIncome": "Venituri totale",
+    "totalExpenses": "Cheltuieli totale",
+    "netBalance": "Sold net",
+    "savingsRate": "Rata de economisire",
+    "spendingByCategory": "Cheltuieli pe categorii",
+    "monthlyTrend": "Evoluție lunară",
+    "incomeVsExpenses": "Venituri vs. cheltuieli",
+    "topExpenses": "Cele mai mari cheltuieli",
+    "recentTransactions": "Tranzacții recente",
+    "activeBudgets": "Bugete active",
+    "latestStatements": "Ultimele extrase",
+    "viewAll": "Vezi toate",
+    "noChange": "Fără schimbare",
+    "vsLastMonth": "față de luna trecută",
+    "emptyState": {
+      "title": "Începe prin a încărca un extras bancar",
+      "body": "Trimite primul tău extras PDF și vei vedea toate cheltuielile organizate automat în câteva secunde.",
+      "cta": "Încarcă extras"
+    }
+  },
+
+  "Statements": {
+    "title": "Extrase bancare",
+    "subtitle": "Toate extrasele încărcate și statusul procesării lor.",
+    "uploadCTA": "Încarcă extras nou",
+    "table": {
+      "filename": "Document",
+      "status": "Status",
+      "uploadedAt": "Încărcat",
+      "processedAt": "Procesat",
+      "transactions": "Tranzacții",
+      "actions": "Acțiuni"
+    },
+    "statusLabel": {
+      "uploaded": "Încărcat",
+      "processing": "În procesare",
+      "processed": "Procesat",
+      "failed": "Eșuat",
+      "requires_ocr": "Necesită OCR"
+    },
+    "processingPhase": {
+      "downloading": "Se descarcă fișierul",
+      "extracting_text": "Se extrage textul",
+      "ai_extracting": "AI analizează tranzacțiile",
+      "persisting": "Se salvează datele",
+      "categorizing": "Se categorisesc tranzacțiile"
+    },
+    "retry": "Reîncearcă procesarea",
+    "view": "Vezi tranzacții",
+    "delete": "Șterge extras",
+    "deleteConfirm": "Ești sigur că vrei să ștergi acest extras? Toate tranzacțiile asociate vor fi eliminate definitiv.",
+    "deleteConfirmAction": "Da, șterge",
+    "empty": {
+      "title": "Niciun extras încărcat",
+      "body": "Trimite primul tău extras PDF pentru a vedea analize detaliate.",
+      "cta": "Încarcă primul extras"
+    },
+    "uploadDialog": {
+      "title": "Încarcă un extras nou",
+      "body": "Trage fișierul PDF aici sau apasă pentru a-l selecta.",
+      "dropping": "Eliberează pentru a încărca",
+      "browse": "Selectează fișier",
+      "maxSize": "Maxim 10 MB",
+      "onlyPdf": "Doar fișiere PDF",
+      "uploading": "Se încarcă...",
+      "successTitle": "Fișier încărcat",
+      "successBody": "Procesarea va începe în câteva secunde."
+    }
+  },
+
+  "Transactions": {
+    "title": "Tranzacții",
+    "subtitle": "Vezi, filtrează și ajustează toate tranzacțiile tale.",
+    "filters": {
+      "month": "Luna",
+      "category": "Categorie",
+      "type": "Tip",
+      "search": "Caută după descriere sau comerciant",
+      "all": "Toate",
+      "income": "Venituri",
+      "expense": "Cheltuieli",
+      "clear": "Resetează filtrele"
+    },
+    "table": {
+      "date": "Data",
+      "description": "Descriere",
+      "merchant": "Comerciant",
+      "amount": "Sumă",
+      "category": "Categorie",
+      "type": "Tip",
+      "confidence": "Încredere",
+      "actions": "Acțiuni"
+    },
+    "type": {
+      "income": "Venit",
+      "expense": "Cheltuială"
+    },
+    "editCategory": {
+      "title": "Schimbă categoria",
+      "body": "Alege noua categorie pentru această tranzacție. AI-ul va învăța din corectura ta.",
+      "save": "Salvează categoria"
+    },
+    "ignore": "Ignoră tranzacția",
+    "unignore": "Reactivează tranzacția",
+    "ignoredBadge": "Ignorată",
+    "deleteConfirm": "Vrei să ștergi această tranzacție? Acțiunea este definitivă.",
+    "empty": {
+      "title": "Nicio tranzacție găsită",
+      "body": "Modifică filtrele sau încarcă un extras pentru a popula lista.",
+      "cta": "Încarcă extras"
+    }
+  },
+
+  "Budgets": {
+    "title": "Bugete",
+    "subtitle": "Setează limite lunare pe categorii și urmărește execuția lor.",
+    "addCTA": "Buget nou",
+    "form": {
+      "title": "Buget nou",
+      "editTitle": "Editează bugetul",
+      "category": "Categorie",
+      "categoryPlaceholder": "Alege o categorie",
+      "monthlyLimit": "Limită lunară",
+      "currency": "Valută",
+      "save": "Salvează buget"
+    },
+    "card": {
+      "spent": "cheltuit",
+      "of": "din",
+      "remaining": "Rămași",
+      "overBudget": "Depășit cu {amount}",
+      "onTrack": "În țintă",
+      "warning": "Aproape depășit"
+    },
+    "deleteConfirm": "Vrei să ștergi acest buget? Istoricul tranzacțiilor rămâne neschimbat.",
+    "empty": {
+      "title": "Niciun buget setat",
+      "body": "Stabilește o limită pentru o categorie și primești alerte înainte să o depășești.",
+      "cta": "Crează primul buget"
+    }
+  },
+
+  "Goals": {
+    "title": "Obiective financiare",
+    "subtitle": "Urmărește economiile pentru lucrurile care contează cu adevărat.",
+    "addCTA": "Obiectiv nou",
+    "form": {
+      "title": "Titlu",
+      "titlePlaceholder": "Ex: Vacanță, Avans casă, Fond urgențe",
+      "description": "Descriere (opțional)",
+      "targetAmount": "Sumă țintă",
+      "currentAmount": "Sumă curentă",
+      "deadline": "Termen",
+      "currency": "Valută",
+      "save": "Salvează obiectiv"
+    },
+    "card": {
+      "progress": "Progres",
+      "deadline": "Termen",
+      "daysLeft": "{days} zile rămase",
+      "overdue": "Termen depășit",
+      "completed": "Finalizat",
+      "saved": "Economisit",
+      "remaining": "Mai trebuie"
+    },
+    "deleteConfirm": "Vrei să ștergi acest obiectiv? Acțiunea nu poate fi anulată.",
+    "empty": {
+      "title": "Niciun obiectiv încă",
+      "body": "Stabilește un obiectiv financiar și urmărește progresul săptămână de săptămână.",
+      "cta": "Crează primul obiectiv"
+    }
+  },
+
+  "Insights": {
+    "title": "Insight-uri AI",
+    "subtitle": "Observații personalizate despre finanțele tale, generate săptămânal.",
+    "severity": {
+      "info": "Informativ",
+      "warning": "Atenție",
+      "critical": "Important"
+    },
+    "type": {
+      "forecast": "Prognoză",
+      "alert": "Alertă",
+      "recommendation": "Recomandare",
+      "report": "Raport",
+      "spending_pattern": "Tipar de cheltuire",
+      "anomaly": "Anomalie",
+      "goal_progress": "Progres obiectiv"
+    },
+    "dismiss": "Respinge",
+    "generate": "Generează insight-uri noi",
+    "generating": "Se analizează...",
+    "empty": {
+      "title": "Niciun insight încă",
+      "body": "Încarcă mai multe extrase pentru ca AI-ul să poată identifica tipare relevante."
+    }
+  },
+
+  "Reports": {
+    "title": "Rapoarte",
+    "subtitle": "Sumar narativ scris de AI, evoluție istorică și recomandări concrete.",
+    "monthly": "Lunar",
+    "yearly": "Anual",
+    "monthSelector": "Alege luna",
+    "yearSelector": "Alege anul",
+    "summary": "Sumar",
+    "totalIncome": "Venituri totale",
+    "totalExpenses": "Cheltuieli totale",
+    "savedAmount": "Suma economisită",
+    "savingsRate": "Rata de economisire",
+    "topCategories": "Categorii principale",
+    "topExpenses": "Cele mai mari cheltuieli",
+    "mom": "Față de luna trecută",
+    "yoy": "Față de anul trecut",
+    "narrative": "Analiză AI",
+    "recommendations": "Recomandări pentru luna viitoare",
+    "noData": "Nu există date suficiente pentru această perioadă.",
+    "generate": "Generează raport",
+    "generating": "Se generează raportul..."
+  },
+
+  "Settings": {
+    "title": "Setări",
+    "subtitle": "Gestionează contul, preferințele și securitatea.",
+    "tabs": {
+      "profile": "Profil",
+      "password": "Parolă",
+      "account": "Cont"
+    },
+    "profile": {
+      "title": "Informații profil",
+      "fullName": "Nume complet",
+      "email": "Email",
+      "emailHint": "Email-ul nu poate fi modificat. Contactează suportul dacă ai nevoie.",
+      "preferredLanguage": "Limbă preferată",
+      "defaultCurrency": "Valută implicită",
+      "save": "Salvează modificările"
+    },
+    "password": {
+      "title": "Schimbă parola",
+      "current": "Parola curentă",
+      "new": "Parola nouă",
+      "confirm": "Confirmă parola nouă",
+      "save": "Actualizează parola",
+      "mismatch": "Parolele noi nu coincid."
+    },
+    "account": {
+      "title": "Zonă periculoasă",
+      "body": "Ștergerea contului este definitivă. Toate datele tale, inclusiv extrasele, tranzacțiile, bugetele și obiectivele, vor fi eliminate ireversibil.",
+      "delete": "Șterge contul",
+      "deleteConfirm": "Tastează \"ȘTERGE\" pentru a confirma ștergerea contului.",
+      "deleteConfirmKeyword": "ȘTERGE",
+      "deleteConfirmAction": "Da, șterge contul"
+    }
+  },
+
+  "Categories": {
+    "Food & Groceries": "Alimente și cumpărături",
+    "Restaurants & Cafes": "Restaurante și cafenele",
+    "Transport": "Transport",
+    "Fuel": "Combustibil",
+    "Shopping": "Shopping",
+    "Entertainment": "Divertisment",
+    "Subscriptions": "Abonamente",
+    "Utilities": "Utilități",
+    "Rent / Mortgage": "Chirie / Ipotecă",
+    "Healthcare": "Sănătate",
+    "Education": "Educație",
+    "Travel": "Călătorii",
+    "Income": "Venituri",
+    "Transfers": "Transferuri",
+    "Cash Withdrawal": "Retrageri numerar",
+    "Other": "Altele"
+  },
+
+  "StatementStatus": {
+    "uploaded": "Încărcat",
+    "processing": "În procesare",
+    "processed": "Procesat",
+    "failed": "Eșuat",
+    "requires_ocr": "Necesită OCR"
+  },
+
+  "Errors": {
+    "generic": "A apărut o eroare. Reîncearcă în câteva momente.",
+    "unauthorized": "Sesiunea a expirat. Conectează-te din nou pentru a continua.",
+    "notFound": "Resursa căutată nu există sau a fost ștearsă.",
+    "validation": "Verifică datele introduse și încearcă din nou.",
+    "network": "Probleme de conexiune. Verifică internetul.",
+    "fileSize": "Fișierul depășește limita de 10 MB.",
+    "fileType": "Doar fișiere PDF sunt acceptate.",
+    "ocrRequired": "Acest extras necesită OCR. Procesarea poate dura mai mult.",
+    "processingFailed": "Procesarea a eșuat. Te rugăm să reîncerci sau să contactezi suportul."
+  },
+
+  "Toasts": {
+    "saved": "Modificările au fost salvate",
+    "deleted": "Element șters",
+    "uploaded": "Fișier încărcat cu succes",
+    "error": "Ceva nu a mers bine",
+    "retry": "Se reîncearcă...",
+    "categoryUpdated": "Categoria a fost actualizată",
+    "transactionIgnored": "Tranzacția a fost ignorată",
+    "transactionRestored": "Tranzacția a fost reactivată",
+    "budgetCreated": "Bugetul a fost creat",
+    "goalCreated": "Obiectivul a fost creat",
+    "passwordUpdated": "Parola a fost actualizată",
+    "profileUpdated": "Profilul a fost actualizat"
+  }
+}

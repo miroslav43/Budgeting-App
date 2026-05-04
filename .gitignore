@@ -1,0 +1,62 @@
+# Environment
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Frontend (Node)
+node_modules/
+.next/
+out/
+dist/
+build/
+.turbo/
+.pnpm-store/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.next-env.d.ts
+
+# Backend (Python)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+pip-log.txt
+pip-delete-this-directory.txt
+.python-version
+backend/tmp_uploads/
+
+# Supabase
+supabase/.branches/
+supabase/.temp/
+supabase/.demo_user_id
+supabase/migrations/.last_failed_state.json
+
+# Scripts runtime
+scripts/pid/
+scripts/logs/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+*.iml

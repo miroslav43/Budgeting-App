@@ -98,6 +98,7 @@ export interface Transaction {
   currency: Currency;
   type: TransactionType;
   category: string | null; // canonical English name
+  subcategory: string | null; // canonical English subcategory within `category`
   confidenceScore: number | null; // 0..1 from categorizer
   ignored: boolean;
   createdAt: ISODateTime;
@@ -106,6 +107,7 @@ export interface Transaction {
 
 export interface UpdateTransactionPayload {
   category?: string;
+  subcategory?: string;
   ignored?: boolean;
 }
 
@@ -297,6 +299,46 @@ export interface YearlyReport {
   byCategory: CategoryAggregate[];
   monthlyTrend: MonthlyTrendPoint[];
   topExpenses: TopExpenseItem[];
+}
+
+// ---------------------------------------------------------------------------
+// Analytics (period-aware statistics)
+// ---------------------------------------------------------------------------
+
+export interface SubcategoryAggregate {
+  category: string;
+  subcategory: string;
+  amount: number;
+  percentage: number;
+}
+
+export interface MerchantAggregate {
+  merchantName: string;
+  amount: number;
+  count: number;
+}
+
+export interface AnalyticsPeriod {
+  start: ISODate;
+  end: ISODate;
+  label: string; // "3m" | "6m" | "12m" | "custom"
+  months: number;
+}
+
+export interface AnalyticsOverview {
+  period: AnalyticsPeriod;
+  totalIncome: number;
+  totalExpenses: number;
+  net: number;
+  savingsRate: number;
+  transactionCount: number;
+  avgMonthlyIncome: number;
+  avgMonthlyExpenses: number;
+  monthlyTrend: MonthlyTrendPoint[];
+  expenseByCategory: CategoryAggregate[];
+  incomeByCategory: CategoryAggregate[];
+  expenseBySubcategory: SubcategoryAggregate[];
+  topMerchants: MerchantAggregate[];
 }
 
 // ---------------------------------------------------------------------------

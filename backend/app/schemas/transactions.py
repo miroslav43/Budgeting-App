@@ -25,6 +25,7 @@ class TransactionIn(APIBaseModel):
     currency: str = Field(default="RON", min_length=3, max_length=3)
     type: TransactionType
     category: str = "Other"
+    subcategory: str | None = None
     merchant_name: str | None = None
     description: str | None = None
     raw_text: str | None = None
@@ -42,6 +43,7 @@ class TransactionOut(APIBaseModel):
     currency: str
     type: TransactionType
     category: str
+    subcategory: str | None = None
     merchant_name: str | None = None
     description: str | None = None
     raw_text: str | None = None
@@ -61,6 +63,7 @@ class TransactionPatch(APIBaseModel):
     currency: str | None = Field(default=None, min_length=3, max_length=3)
     type: TransactionType | None = None
     category: str | None = None
+    subcategory: str | None = None
     merchant_name: str | None = None
     description: str | None = None
     ignored: bool | None = None
@@ -77,6 +80,7 @@ class TransactionFilters(APIBaseModel):
         description="YYYY-MM",
     )
     category: str | None = None
+    subcategory: str | None = None
     type: TransactionType | None = None
     q: str | None = Field(default=None, description="Search in description / merchant")
     sort: str = Field(default="date_desc")  # date_desc | date_asc | amount_desc | amount_asc

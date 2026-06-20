@@ -23,12 +23,25 @@ from app.schemas.statements import (
     StatementOut,
     StatementUploadResponse,
 )
+from app.services.csv.detector import is_supported_csv
 from app.services.statements.persistence import StatementRepository
 from app.services.statements.pipeline import process_statement
 from app.services.transactions.repository import TransactionRepository
 from app.supabase_client import get_service_client, get_user_client
 
 router = APIRouter(prefix="/statements", tags=["statements"])
+
+# Accepted upload content types. CSV may arrive under several MIME spellings.
+_PDF_CONTENT_TYPES = {"application/pdf"}
+_CSV_CONTENT_TYPES = {"text/csv", "application/csv", "application/vnd.ms-excel"}
+
+
+def _is_csv_upload(file: UploadFile) -> bool:
+    ctype = (file.content_type or "").lower()
+    if ctype in _CSV_CONTENT_TYPES:
+        return True
+    name = (file.filename or "").lower()
+    return name.endswith(".csv") and ctype not in _PDF_CONTENT_TYPES
 
 
 @router.post(
@@ -42,13 +55,16 @@ async def upload_statement(
     file: UploadFile = File(...),
     current_user: CurrentUser = Depends(get_current_user),
 ) -> StatementUploadResponse:
-    """Upload a PDF, store it, create a row, kick off processing in background."""
+    """Upload a PDF or CSV bank statement, store it, create a row, kick off
+    processing in the background."""
     s = get_settings()
 
-    if file.content_type and file.content_type != "application/pdf":
+    is_csv = _is_csv_upload(file)
+    ctype = (file.content_type or "").lower()
+    if not is_csv and ctype and ctype not in _PDF_CONTENT_TYPES:
         raise HTTPException(
             status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
-            detail="Only application/pdf uploads are accepted",
+            detail="Only PDF or CSV bank-statement uploads are accepted",
         )
 
     # Reject oversized uploads up-front via Content-Length, before reading the body.
@@ -64,20 +80,30 @@ async def upload_statement(
         except ValueError:
             pass
 
-    pdf_bytes = await file.read()
-    if len(pdf_bytes) > max_bytes:
+    content = await file.read()
+    if len(content) > max_bytes:
         raise HTTPException(
             status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
             detail=f"File exceeds {s.max_upload_size_mb} MB",
         )
-    if not pdf_bytes.startswith(b"%PDF"):
-        raise HTTPException(
-            status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
-            detail="File does not appear to be a valid PDF",
-        )
+
+    if is_csv:
+        if not is_supported_csv(content):
+            raise HTTPException(
+                status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
+                detail="Unsupported CSV format — could not recognise this bank export",
+            )
+        extension, mime_type = "csv", "text/csv"
+    else:
+        if not content.startswith(b"%PDF"):
+            raise HTTPException(
+                status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
+                detail="File does not appear to be a valid PDF",
+            )
+        extension, mime_type = "pdf", "application/pdf"
 
     statement_id = uuid4()
-    storage_path = f"{current_user.id}/{statement_id}.pdf"
+    storage_path = f"{current_user.id}/{statement_id}.{extension}"
 
     # Storage upload uses the service-role client so we bypass per-user policies
     # consistently. The path is namespaced by user_id.
@@ -85,8 +111,8 @@ async def upload_statement(
     try:
         await service.storage.from_(s.supabase_storage_bucket).upload(
             path=storage_path,
-            file=pdf_bytes,
-            file_options={"content-type": "application/pdf", "upsert": "false"},
+            file=content,
+            file_options={"content-type": mime_type, "upsert": "false"},
         )
     except Exception as e:  # noqa: BLE001
         logger.exception("Storage upload failed: {}", e)
@@ -100,10 +126,10 @@ async def upload_statement(
     repo = StatementRepository(user_client, current_user.id)
     statement = await repo.create(
         user_id=current_user.id,
-        original_filename=file.filename or f"{statement_id}.pdf",
+        original_filename=file.filename or f"{statement_id}.{extension}",
         storage_path=storage_path,
-        file_size_bytes=len(pdf_bytes),
-        mime_type="application/pdf",
+        file_size_bytes=len(content),
+        mime_type=mime_type,
     )
 
     # Kick processing in background. Pipeline uses service-role internally.

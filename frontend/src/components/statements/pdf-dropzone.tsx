@@ -48,7 +48,7 @@ export function PdfDropzone({onUploaded}: Props) {
   );
 
   const {getRootProps, getInputProps, isDragActive} = useDropzone({
-    accept: {'application/pdf': ['.pdf']},
+    accept: {'application/pdf': ['.pdf'], 'text/csv': ['.csv']},
     multiple: false,
     maxSize: MAX,
     onDropRejected: handleRejected,
@@ -69,7 +69,7 @@ export function PdfDropzone({onUploaded}: Props) {
       )}
       data-active={isDragActive}
     >
-      <input {...getInputProps()} aria-label="Upload PDF" />
+      <input {...getInputProps()} aria-label="Upload PDF or CSV" />
       <span
         className={cn(
           'inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-border/60 bg-muted/40 text-muted-foreground transition-all group-hover:border-accent/40 group-hover:bg-accent/15 group-hover:text-accent',
@@ -95,7 +95,7 @@ export function PdfDropzone({onUploaded}: Props) {
         {t('body')}
       </p>
       <p className="mt-3 text-xs text-muted-foreground/70">
-        {t('maxSize')}: {sizeMb} MB · {t('onlyPdf')}
+        {t('maxSize')}: {sizeMb} MB · {t('onlyPdfCsv')}
       </p>
     </div>
   );

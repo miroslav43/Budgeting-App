@@ -63,3 +63,88 @@ export function categoryChartSlot(canonical: string): 1 | 2 | 3 | 4 | 5 {
   const idx = (CANONICAL_CATEGORIES as readonly string[]).indexOf(canonical);
   return ((idx >= 0 ? idx : 0) % 5) + 1 as 1 | 2 | 3 | 4 | 5;
 }
+
+/**
+ * Hierarchical category → subcategory taxonomy. MUST stay in sync with the
+ * backend `app/schemas/categories.py` (`CATEGORY_TAXONOMY`). Subcategories are
+ * displayed using their raw English label.
+ */
+export const CATEGORY_TAXONOMY: Record<string, readonly string[]> = {
+  'Food & Groceries': [
+    'Supermarket',
+    'Convenience Store',
+    'Local Market',
+    'Specialty Food',
+    'Bakery'
+  ],
+  'Restaurants & Cafes': [
+    'Restaurant',
+    'Fast Food',
+    'Cafe',
+    'Food Delivery',
+    'Bar & Pub'
+  ],
+  Transport: [
+    'Ride-hailing',
+    'Public Transit',
+    'Taxi',
+    'Parking',
+    'Car Service',
+    'Tolls & Vignette'
+  ],
+  Fuel: ['Gas Station'],
+  Shopping: [
+    'Electronics',
+    'Clothing & Footwear',
+    'Home & DIY',
+    'Online Marketplace',
+    'Beauty & Cosmetics',
+    'Books & Stationery',
+    'Sports & Outdoors',
+    'Other Retail'
+  ],
+  Entertainment: [
+    'Streaming',
+    'Gaming',
+    'Cinema & Events',
+    'Hobbies',
+    'Sports & Fitness'
+  ],
+  Subscriptions: ['Streaming', 'Software & Apps', 'Memberships', 'Cloud & Hosting'],
+  Utilities: [
+    'Electricity',
+    'Gas',
+    'Water',
+    'Internet & TV',
+    'Mobile',
+    'Waste & Other'
+  ],
+  'Rent / Mortgage': ['Rent', 'Mortgage', 'Maintenance & HOA'],
+  Healthcare: [
+    'Pharmacy',
+    'Doctor & Clinic',
+    'Dental',
+    'Optical',
+    'Health Insurance'
+  ],
+  Education: ['Tuition', 'Courses & Training', 'Books & Materials', 'Tutoring'],
+  Travel: ['Flights', 'Accommodation', 'Car Rental', 'Tours & Activities'],
+  Income: [
+    'Salary',
+    'Transfer In',
+    'Refund',
+    'Cash Deposit',
+    'Interest',
+    'Other Income'
+  ],
+  Transfers: ['Own Accounts', 'Sent', 'Received', 'Revolut', 'Card Payment'],
+  'Cash Withdrawal': ['ATM', 'Branch', 'E-Wallet'],
+  Other: ['Fees & Charges', 'Taxes', 'Uncategorized']
+};
+
+/**
+ * Return the canonical subcategories for a category (empty when unknown).
+ */
+export function subcategoriesFor(category: string): readonly string[] {
+  return CATEGORY_TAXONOMY[category] ?? [];
+}

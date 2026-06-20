@@ -31,6 +31,7 @@ class TransactionExtraction(BaseModel):
     currency: str = Field(min_length=3, max_length=3)
     type: TransactionType
     category: str  # canonical EN — model is told the list in the prompt
+    subcategory: str | None = None  # canonical EN subcategory within `category`
     confidence_score: float = Field(ge=0, le=1)
     raw_text: str | None = None
 
@@ -60,6 +61,7 @@ class AIInputTransaction(BaseModel):
     currency: str = "RON"
     type: TransactionType
     category: str = "Other"
+    subcategory: str | None = None
 
 
 class CategorizedTransaction(BaseModel):
@@ -69,6 +71,7 @@ class CategorizedTransaction(BaseModel):
 
     id: str
     category: str
+    subcategory: str | None = None
     confidence_score: float = Field(ge=0, le=1)
 
 

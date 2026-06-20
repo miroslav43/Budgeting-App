@@ -9,6 +9,7 @@ from starlette.formparsers import MultiPartParser
 
 from app.config import get_settings
 from app.routers import (
+    analytics,
     auth,
     budgets,
     dashboard,
@@ -56,6 +57,7 @@ def create_app() -> FastAPI:
         statements,
         transactions,
         dashboard,
+        analytics,
         budgets,
         goals,
         insights,

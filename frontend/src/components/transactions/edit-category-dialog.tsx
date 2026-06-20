@@ -2,7 +2,11 @@
 
 import {useEffect, useState} from 'react';
 import {useTranslations} from 'next-intl';
-import {CANONICAL_CATEGORIES, getCategoryLabel} from '@/lib/categories';
+import {
+  CANONICAL_CATEGORIES,
+  getCategoryLabel,
+  subcategoriesFor
+} from '@/lib/categories';
 import {useUpdateCategory} from '@/hooks/use-update-category';
 import type {Transaction} from '@/types';
 import type {TransactionFilters} from '@/lib/api/queries/transactions';
@@ -25,6 +29,9 @@ import {
 } from '@/components/ui/select';
 import {Label} from '@/components/ui/label';
 
+// Radix Select cannot use an empty string value, so we use a sentinel for "none".
+const NONE = '__none__';
+
 type Props = {
   transaction: Transaction | null;
   open: boolean;
@@ -43,18 +50,45 @@ export function EditCategoryDialog({
   const tCat = useTranslations('Categories');
   const update = useUpdateCategory(filters);
   const [category, setCategory] = useState<string>('');
+  const [subcategory, setSubcategory] = useState<string>(NONE);
 
   useEffect(() => {
-    if (transaction) setCategory(transaction.category ?? 'Other');
+    if (transaction) {
+      setCategory(transaction.category ?? 'Other');
+      setSubcategory(transaction.subcategory ?? NONE);
+    }
   }, [transaction]);
 
+  const subcategoryOptions = subcategoriesFor(category);
+
+  function onCategoryChange(next: string) {
+    setCategory(next);
+    // Reset the subcategory if it no longer belongs to the chosen category.
+    if (subcategory !== NONE && !subcategoriesFor(next).includes(subcategory)) {
+      setSubcategory(NONE);
+    }
+  }
+
   async function onSave() {
-    if (!transaction || !category || category === transaction.category) {
+    if (!transaction) {
+      onOpenChange(false);
+      return;
+    }
+    const nextSubcategory = subcategory === NONE ? '' : subcategory;
+    const currentSubcategory = transaction.subcategory ?? '';
+    const unchanged =
+      category === transaction.category &&
+      nextSubcategory === currentSubcategory;
+    if (unchanged) {
       onOpenChange(false);
       return;
     }
     try {
-      await update.mutateAsync({id: transaction.id, category});
+      await update.mutateAsync({
+        id: transaction.id,
+        category,
+        subcategory: nextSubcategory
+      });
       onOpenChange(false);
     } catch {
       /* hook surfaces error */
@@ -70,20 +104,38 @@ export function EditCategoryDialog({
             {sanitizeForReactText(transaction?.merchantName ?? transaction?.description)}
           </DialogDescription>
         </DialogHeader>
-        <div className="grid gap-2 py-2">
-          <Label htmlFor="category">{t('body')}</Label>
-          <Select value={category} onValueChange={setCategory}>
-            <SelectTrigger id="category">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="max-h-72">
-              {CANONICAL_CATEGORIES.map((c) => (
-                <SelectItem key={c} value={c}>
-                  {getCategoryLabel(c, tCat)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+        <div className="grid gap-4 py-2">
+          <div className="grid gap-2">
+            <Label htmlFor="category">{t('body')}</Label>
+            <Select value={category} onValueChange={onCategoryChange}>
+              <SelectTrigger id="category" className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="max-h-72">
+                {CANONICAL_CATEGORIES.map((c) => (
+                  <SelectItem key={c} value={c}>
+                    {getCategoryLabel(c, tCat)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="grid gap-2">
+            <Label htmlFor="subcategory">{t('subcategory')}</Label>
+            <Select value={subcategory} onValueChange={setSubcategory}>
+              <SelectTrigger id="subcategory" className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="max-h-72">
+                <SelectItem value={NONE}>{t('noSubcategory')}</SelectItem>
+                {subcategoryOptions.map((s) => (
+                  <SelectItem key={s} value={s}>
+                    {s}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
         </div>
         <DialogFooter>
           <Button

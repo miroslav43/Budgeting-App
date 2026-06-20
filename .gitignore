@@ -52,6 +52,14 @@ supabase/migrations/.last_failed_state.json
 scripts/pid/
 scripts/logs/
 
+# Personal data — never commit real bank statements
+Tranzactii_*.csv
+*_bank_statement*.csv
+
+# Local tooling / build artifacts
+.mcp.json
+*.tsbuildinfo
+
 # Editor / OS
 .DS_Store
 Thumbs.db

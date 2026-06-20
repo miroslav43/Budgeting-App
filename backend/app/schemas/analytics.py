@@ -60,3 +60,43 @@ class BudgetUsage(APIBaseModel):
     remaining: Decimal
     pct: float | None = None
     status: str  # ok | warning | over
+
+
+# ----- Period-aware statistics (GET /analytics/overview) -------------------------
+
+class SubcategoryAggregate(APIBaseModel):
+    category: str
+    subcategory: str
+    amount: Decimal
+    percentage: float
+
+
+class MerchantAggregate(APIBaseModel):
+    merchant_name: str
+    amount: Decimal
+    count: int
+
+
+class AnalyticsPeriod(APIBaseModel):
+    start: date
+    end: date
+    label: str  # e.g. "3m", "6m", "12m", "custom"
+    months: int
+
+
+class AnalyticsOverview(APIBaseModel):
+    """Rich, period-aware statistics returned by GET /analytics/overview."""
+
+    period: AnalyticsPeriod
+    total_income: Decimal
+    total_expenses: Decimal
+    net: Decimal
+    savings_rate: float
+    transaction_count: int
+    avg_monthly_income: Decimal
+    avg_monthly_expenses: Decimal
+    monthly_trend: list[MonthlyTrendPoint]
+    expense_by_category: list[CategoryAggregate]
+    income_by_category: list[CategoryAggregate]
+    expense_by_subcategory: list[SubcategoryAggregate]
+    top_merchants: list[MerchantAggregate]

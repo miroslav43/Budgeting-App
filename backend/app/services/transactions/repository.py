@@ -15,6 +15,7 @@ from loguru import logger
 from postgrest.exceptions import APIError
 from supabase import AsyncClient
 
+from app.schemas.categories import normalize_subcategory
 from app.schemas.common import normalize_category
 from app.schemas.transactions import (
     TransactionFilters,
@@ -40,6 +41,10 @@ class TransactionRepository:
 
     # ---------- create ------------------------------------------------------------
 
+    # Chunk size for bulk writes — keeps each PostgREST request well within limits
+    # even for large CSV imports (thousands of rows).
+    _BULK_CHUNK = 500
+
     async def insert_many(
         self, statement_id: UUID, transactions: Sequence[TransactionIn]
     ) -> list[TransactionOut]:
@@ -51,13 +56,21 @@ class TransactionRepository:
             data["user_id"] = self.user_id
             data["statement_id"] = str(statement_id)
             data["category"] = normalize_category(data.get("category"))
+            data["subcategory"] = normalize_subcategory(
+                data["category"], data.get("subcategory")
+            )
             rows.append(data)
-        try:
-            resp = await self.client.table("transactions").insert(rows).execute()
-        except APIError as e:
-            logger.error("transactions insert failed: {}", e.message)
-            raise
-        return [TransactionOut.model_validate(r) for r in (resp.data or [])]
+
+        out: list[TransactionOut] = []
+        for start in range(0, len(rows), self._BULK_CHUNK):
+            chunk = rows[start : start + self._BULK_CHUNK]
+            try:
+                resp = await self.client.table("transactions").insert(chunk).execute()
+            except APIError as e:
+                logger.error("transactions insert failed: {}", e.message)
+                raise
+            out.extend(TransactionOut.model_validate(r) for r in (resp.data or []))
+        return out
 
     # ---------- read --------------------------------------------------------------
 
@@ -90,6 +103,8 @@ class TransactionRepository:
             q = q.gte("date", start.isoformat()).lte("date", end.isoformat())
         if filters.category:
             q = q.eq("category", filters.category)
+        if filters.subcategory:
+            q = q.eq("subcategory", filters.subcategory)
         if filters.type:
             q = q.eq("type", filters.type)
         if filters.q:
@@ -140,6 +155,29 @@ class TransactionRepository:
             offset += page_size
         return out
 
+    async def list_all(self, include_ignored: bool = True) -> list[TransactionOut]:
+        """Fetch every transaction for the user (paged internally). Used by backfill."""
+        page_size = 1000  # PostgREST hard cap
+        out: list[TransactionOut] = []
+        offset = 0
+        while True:
+            q = (
+                self.client.table("transactions")
+                .select("*")
+                .eq("user_id", self.user_id)
+                .order("date", desc=True)
+                .range(offset, offset + page_size - 1)
+            )
+            if not include_ignored:
+                q = q.eq("ignored", False)
+            resp = await q.execute()
+            data = resp.data or []
+            out.extend(TransactionOut.model_validate(r) for r in data)
+            if len(data) < page_size:
+                break
+            offset += page_size
+        return out
+
     # ---------- update ------------------------------------------------------------
 
     async def update(
@@ -150,6 +188,17 @@ class TransactionRepository:
             return await self.get(transaction_id)
         if "category" in payload:
             payload["category"] = normalize_category(payload["category"])
+        if "subcategory" in payload:
+            # Normalize the subcategory against the effective category — the one in
+            # this patch if present, otherwise the row's current category.
+            if "category" in payload:
+                effective_category = payload["category"]
+            else:
+                current = await self.get(transaction_id)
+                effective_category = current.category if current else None
+            payload["subcategory"] = normalize_subcategory(
+                effective_category, payload["subcategory"]
+            )
         resp = (
             await self.client.table("transactions")
             .update(payload)
@@ -184,14 +233,50 @@ class TransactionRepository:
         )
         return len(resp.data or [])
 
+    async def update_classification_for_ids(
+        self,
+        ids: Sequence[str],
+        category: str,
+        subcategory: str | None,
+        confidence: float | None = None,
+    ) -> None:
+        """Apply the same (category, subcategory[, confidence]) to many rows at once.
+
+        Used by the CSV pipeline / backfill, which resolve a classification per
+        merchant and then fan it out to all matching transactions. Far fewer
+        round-trips than per-id updates.
+        """
+        if not ids:
+            return
+        category = normalize_category(category)
+        payload: dict[str, Any] = {
+            "category": category,
+            "subcategory": normalize_subcategory(category, subcategory),
+        }
+        if confidence is not None:
+            payload["confidence_score"] = confidence
+        id_list = [str(i) for i in ids]
+        for start in range(0, len(id_list), self._BULK_CHUNK):
+            chunk = id_list[start : start + self._BULK_CHUNK]
+            await (
+                self.client.table("transactions")
+                .update(payload)
+                .eq("user_id", self.user_id)
+                .in_("id", chunk)
+                .execute()
+            )
+
     async def update_categories_bulk(self, items: list[dict[str, Any]]) -> None:
-        """For pipeline categorization step — `items` is [{id, category, confidence_score}…]."""
+        """For pipeline categorization step — `items` is
+        [{id, category, subcategory?, confidence_score?}…]."""
         for it in items:
             tx_id = it.get("id")
             if not tx_id:
                 continue
-            payload = {
-                "category": normalize_category(it.get("category")),
+            category = normalize_category(it.get("category"))
+            payload: dict[str, Any] = {
+                "category": category,
+                "subcategory": normalize_subcategory(category, it.get("subcategory")),
             }
             if it.get("confidence_score") is not None:
                 payload["confidence_score"] = it["confidence_score"]

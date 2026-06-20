@@ -106,7 +106,14 @@ export function TransactionTable({filters, onPageChange}: Props) {
                   </div>
                 </TableCell>
                 <TableCell className="text-sm">
-                  {getCategoryLabel(tx.category ?? 'Other', tCat)}
+                  <div className="flex flex-col">
+                    <span>{getCategoryLabel(tx.category ?? 'Other', tCat)}</span>
+                    {tx.subcategory && (
+                      <span className="text-xs text-muted-foreground">
+                        {tx.subcategory}
+                      </span>
+                    )}
+                  </div>
                 </TableCell>
                 <TableCell className="hidden md:table-cell">
                   <ConfidenceIndicator score={tx.confidenceScore} />

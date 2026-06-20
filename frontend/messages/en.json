@@ -16,7 +16,6 @@
     "signUp": "Sign up",
     "signOut": "Sign out"
   },
-
   "Marketing": {
     "Nav": {
       "home": "Home",
@@ -154,7 +153,6 @@
       "copyright": "© 2026 Finance App. All rights reserved."
     }
   },
-
   "Header": {
     "features": "Features",
     "pricing": "Pricing",
@@ -165,13 +163,11 @@
     "dashboard": "Dashboard",
     "signOut": "Sign out"
   },
-
   "Footer": {
     "rights": "All rights reserved",
     "privacy": "Privacy",
     "terms": "Terms"
   },
-
   "Login": {
     "title": "Sign in",
     "subtitle": "Welcome back. Enter your details to continue.",
@@ -188,7 +184,6 @@
       "tooManyAttempts": "Too many attempts. Please wait a few minutes."
     }
   },
-
   "Signup": {
     "title": "Create an account",
     "subtitle": "Start free. No card, no commitment.",
@@ -215,7 +210,6 @@
       "body": "We sent you a confirmation email. Check your inbox and click the link to activate your account."
     }
   },
-
   "ForgotPassword": {
     "title": "Reset password",
     "body": "Enter the email you registered with and we'll send you a link to set a new password.",
@@ -228,7 +222,6 @@
     },
     "backToLogin": "Back to sign in"
   },
-
   "ResetPassword": {
     "title": "Set a new password",
     "subtitle": "Choose a password you don't use anywhere else.",
@@ -239,7 +232,6 @@
     "submitting": "Saving...",
     "success": "Password updated. You can now sign in with your new password."
   },
-
   "Sidebar": {
     "dashboard": "Dashboard",
     "upload": "Upload statement",
@@ -250,9 +242,9 @@
     "insights": "Insights",
     "reports": "Reports",
     "settings": "Settings",
-    "account": "Account"
+    "account": "Account",
+    "statistics": "Statistics"
   },
-
   "Dashboard": {
     "title": "Dashboard",
     "welcome": "Hi, {name}",
@@ -278,7 +270,6 @@
       "cta": "Upload statement"
     }
   },
-
   "Statements": {
     "title": "Bank statements",
     "subtitle": "All uploaded statements and their processing status.",
@@ -324,10 +315,10 @@
       "onlyPdf": "PDF files only",
       "uploading": "Uploading...",
       "successTitle": "File uploaded",
-      "successBody": "Processing will begin in a few seconds."
+      "successBody": "Processing will begin in a few seconds.",
+      "onlyPdfCsv": "PDF or CSV"
     }
   },
-
   "Transactions": {
     "title": "Transactions",
     "subtitle": "View, filter, and adjust all your transactions.",
@@ -358,7 +349,9 @@
     "editCategory": {
       "title": "Change category",
       "body": "Pick a new category for this transaction. The AI will learn from your correction.",
-      "save": "Save category"
+      "save": "Save category",
+      "subcategory": "Subcategory",
+      "noSubcategory": "None"
     },
     "ignore": "Ignore transaction",
     "unignore": "Restore transaction",
@@ -370,7 +363,6 @@
       "cta": "Upload statement"
     }
   },
-
   "Budgets": {
     "title": "Budgets",
     "subtitle": "Set monthly limits per category and track their execution.",
@@ -401,7 +393,6 @@
       "cta": "Create first budget"
     }
   },
-
   "Goals": {
     "title": "Financial goals",
     "subtitle": "Track savings for the things that really matter.",
@@ -432,7 +423,6 @@
       "cta": "Create first goal"
     }
   },
-
   "Insights": {
     "title": "AI insights",
     "subtitle": "Personalized observations about your finances, generated weekly.",
@@ -458,7 +448,6 @@
       "body": "Upload more statements so the AI can identify relevant patterns."
     }
   },
-
   "Reports": {
     "title": "Reports",
     "subtitle": "AI-written narrative summary, historical evolution, and concrete recommendations.",
@@ -481,7 +470,6 @@
     "generate": "Generate report",
     "generating": "Generating report..."
   },
-
   "Settings": {
     "title": "Settings",
     "subtitle": "Manage your account, preferences, and security.",
@@ -516,7 +504,6 @@
       "deleteConfirmAction": "Yes, delete account"
     }
   },
-
   "Categories": {
     "Food & Groceries": "Food & Groceries",
     "Restaurants & Cafes": "Restaurants & Cafes",
@@ -535,7 +522,6 @@
     "Cash Withdrawal": "Cash withdrawal",
     "Other": "Other"
   },
-
   "StatementStatus": {
     "uploaded": "Uploaded",
     "processing": "Processing",
@@ -543,7 +529,6 @@
     "failed": "Failed",
     "requires_ocr": "Requires OCR"
   },
-
   "Errors": {
     "generic": "Something went wrong. Please try again in a moment.",
     "unauthorized": "Your session has expired. Please sign in again to continue.",
@@ -555,7 +540,6 @@
     "ocrRequired": "This statement requires OCR. Processing may take longer.",
     "processingFailed": "Processing failed. Please retry or contact support."
   },
-
   "Toasts": {
     "saved": "Changes saved",
     "deleted": "Item deleted",
@@ -569,5 +553,35 @@
     "goalCreated": "Goal created",
     "passwordUpdated": "Password updated",
     "profileUpdated": "Profile updated"
+  },
+  "Statistics": {
+    "title": "Statistics",
+    "subtitle": "Income, spending and category trends over time",
+    "presets": {
+      "3m": "3 months",
+      "6m": "6 months",
+      "12m": "12 months"
+    },
+    "customStart": "Start date",
+    "customEnd": "End date",
+    "cards": {
+      "totalIncome": "Total income",
+      "totalExpenses": "Total expenses",
+      "net": "Net",
+      "savingsRate": "Savings rate",
+      "avgMonthlyIncome": "Avg. monthly income",
+      "avgMonthlyExpenses": "Avg. monthly expenses"
+    },
+    "sections": {
+      "bySubcategory": "Spending by subcategory",
+      "bySubcategorySubtitle": "Top subcategories for the selected period",
+      "topMerchants": "Top merchants",
+      "topMerchantsSubtitle": "Where most of your money went"
+    },
+    "empty": "No data for this period",
+    "txCount": "{count} tx",
+    "recategorize": "Recategorize all",
+    "recategorizeDone": "Reclassified {count} transactions",
+    "recategorizeError": "Could not recategorize transactions"
   }
 }

@@ -12,10 +12,18 @@ Hard rules every prompt enforces:
 """
 from __future__ import annotations
 
+from app.schemas.categories import CATEGORY_TAXONOMY
 from app.schemas.common import CANONICAL_CATEGORIES
 
 CATEGORIES_BLOCK = "Allowed categories (use exactly one of these): " + ", ".join(
     f'"{c}"' for c in CANONICAL_CATEGORIES
+)
+
+# Category → allowed subcategories, rendered for the model so it can only pick a
+# subcategory that belongs to the category it chose.
+TAXONOMY_BLOCK = "Allowed subcategories per category (pick one that belongs to the chosen category, or null):\n" + "\n".join(
+    f'  - "{cat}": ' + ", ".join(f'"{sub}"' for sub in subs)
+    for cat, subs in CATEGORY_TAXONOMY.items()
 )
 
 
@@ -44,12 +52,21 @@ Rules:
 
 
 CATEGORIZATION_SYSTEM = f"""\
-You assign categories to bank transactions for a personal-finance app.
+You assign a category AND a subcategory to bank transactions for a personal-finance
+app. These are mostly Romanian merchants (e.g. Lidl, Kaufland, eMAG, Altex, OMV,
+Bolt, Uber, Glovo, DIGI, Orange, Enel) — use your knowledge of what each merchant
+sells.
 
 Rules:
 - {CATEGORIES_BLOCK}
 - Choose the single best canonical category for each transaction.
-- If unsure, return "Other" with a low confidence_score.
+- {TAXONOMY_BLOCK}
+- The subcategory MUST be one of the allowed subcategories for the category you
+  chose, or null if none fits.
+- Use the merchant_name to infer the activity (e.g. "LIDL" → Food & Groceries /
+  Supermarket; "UBER" → Transport / Ride-hailing; "NETFLIX" → Entertainment /
+  Streaming). Respect the income/expense `type`.
+- If unsure, return "Other" with null subcategory and a low confidence_score.
 - Output one entry per input id, preserving `id` exactly.
 - Respond ONLY with JSON matching the requested schema.
 """

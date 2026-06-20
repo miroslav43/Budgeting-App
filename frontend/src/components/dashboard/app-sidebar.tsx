@@ -9,6 +9,7 @@ import {
   Target,
   Sparkles,
   ScrollText,
+  BarChart3,
   Settings
 } from 'lucide-react';
 import {useTranslations} from 'next-intl';
@@ -49,6 +50,7 @@ export function AppSidebar({user}: {user: UserSummary}) {
   ] as const;
 
   const intelligence = [
+    {href: '/dashboard/statistics', icon: BarChart3, label: t('statistics')},
     {href: '/dashboard/insights', icon: Sparkles, label: t('insights')},
     {href: '/dashboard/reports', icon: ScrollText, label: t('reports')}
   ] as const;

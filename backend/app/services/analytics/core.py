@@ -93,6 +93,65 @@ def by_category(txs: Iterable[Any]) -> dict[str, Decimal]:
     return dict(out)
 
 
+def income_by_category(txs: Iterable[Any]) -> dict[str, Decimal]:
+    """Sum income by category (mirror of `by_category`, for the income side)."""
+    out: dict[str, Decimal] = defaultdict(lambda: Decimal(0))
+    for t in txs:
+        if _field(t, "ignored", False):
+            continue
+        if not _is_income(t):
+            continue
+        out[_field(t, "category", "Other") or "Other"] += _amount(t)
+    return dict(out)
+
+
+def by_subcategory(txs: Iterable[Any], tx_type: str = "expense") -> list[dict[str, Any]]:
+    """Sum a side (expense/income) by (category, subcategory), descending by amount.
+
+    Rows missing a subcategory are bucketed under the literal "—" so totals stay
+    consistent with the category-level aggregation.
+    """
+    want_income = tx_type == "income"
+    bucket: dict[tuple[str, str], Decimal] = defaultdict(lambda: Decimal(0))
+    for t in txs:
+        if _field(t, "ignored", False):
+            continue
+        if want_income != _is_income(t):
+            continue
+        category = _field(t, "category", "Other") or "Other"
+        subcategory = _field(t, "subcategory", None) or "—"
+        bucket[(category, subcategory)] += _amount(t)
+    rows = [
+        {"category": c, "subcategory": s, "amount": amt}
+        for (c, s), amt in bucket.items()
+    ]
+    rows.sort(key=lambda r: r["amount"], reverse=True)
+    return rows
+
+
+def top_merchants(txs: Iterable[Any], n: int = 10, tx_type: str = "expense") -> list[dict[str, Any]]:
+    """Top-N merchants by total amount for the given side, with transaction counts."""
+    want_income = tx_type == "income"
+    totals_by: dict[str, Decimal] = defaultdict(lambda: Decimal(0))
+    counts: dict[str, int] = defaultdict(int)
+    for t in txs:
+        if _field(t, "ignored", False):
+            continue
+        if want_income != _is_income(t):
+            continue
+        merchant = _field(t, "merchant_name", None)
+        if not merchant:
+            continue
+        totals_by[merchant] += _amount(t)
+        counts[merchant] += 1
+    rows = [
+        {"merchant_name": m, "amount": amt, "count": counts[m]}
+        for m, amt in totals_by.items()
+    ]
+    rows.sort(key=lambda r: r["amount"], reverse=True)
+    return rows[:n]
+
+
 def monthly_trend(txs: Iterable[Any]) -> list[dict[str, Any]]:
     """Group income + expenses by YYYY-MM. Returns list ordered ascending."""
     bucket: dict[str, dict[str, Decimal]] = defaultdict(

@@ -16,7 +16,6 @@
     "signUp": "Cont nou",
     "signOut": "Deconectare"
   },
-
   "Marketing": {
     "Nav": {
       "home": "Acasă",
@@ -154,7 +153,6 @@
       "copyright": "© 2026 Finance App. Toate drepturile rezervate."
     }
   },
-
   "Header": {
     "features": "Funcționalități",
     "pricing": "Prețuri",
@@ -165,13 +163,11 @@
     "dashboard": "Tablou de bord",
     "signOut": "Deconectare"
   },
-
   "Footer": {
     "rights": "Toate drepturile rezervate",
     "privacy": "Confidențialitate",
     "terms": "Termeni și condiții"
   },
-
   "Login": {
     "title": "Conectare",
     "subtitle": "Bine ai revenit. Introdu datele tale pentru a continua.",
@@ -188,7 +184,6 @@
       "tooManyAttempts": "Prea multe încercări. Așteaptă câteva minute."
     }
   },
-
   "Signup": {
     "title": "Creează un cont",
     "subtitle": "Începi gratuit. Fără card, fără angajament.",
@@ -215,7 +210,6 @@
       "body": "Ți-am trimis un email de confirmare. Verifică inbox-ul și apasă pe link pentru a-ți activa contul."
     }
   },
-
   "ForgotPassword": {
     "title": "Resetare parolă",
     "body": "Introdu email-ul cu care te-ai înregistrat și îți trimitem un link pentru a-ți seta o parolă nouă.",
@@ -228,7 +222,6 @@
     },
     "backToLogin": "Înapoi la conectare"
   },
-
   "ResetPassword": {
     "title": "Setează parolă nouă",
     "subtitle": "Alege o parolă pe care nu o folosești în altă parte.",
@@ -239,7 +232,6 @@
     "submitting": "Se salvează...",
     "success": "Parola a fost actualizată. Te poți conecta acum cu noua parolă."
   },
-
   "Sidebar": {
     "dashboard": "Tablou de bord",
     "upload": "Încărcare extras",
@@ -250,9 +242,9 @@
     "insights": "Insight-uri",
     "reports": "Rapoarte",
     "settings": "Setări",
-    "account": "Cont"
+    "account": "Cont",
+    "statistics": "Statistici"
   },
-
   "Dashboard": {
     "title": "Tablou de bord",
     "welcome": "Bună, {name}",
@@ -278,7 +270,6 @@
       "cta": "Încarcă extras"
     }
   },
-
   "Statements": {
     "title": "Extrase bancare",
     "subtitle": "Toate extrasele încărcate și statusul procesării lor.",
@@ -324,10 +315,10 @@
       "onlyPdf": "Doar fișiere PDF",
       "uploading": "Se încarcă...",
       "successTitle": "Fișier încărcat",
-      "successBody": "Procesarea va începe în câteva secunde."
+      "successBody": "Procesarea va începe în câteva secunde.",
+      "onlyPdfCsv": "PDF sau CSV"
     }
   },
-
   "Transactions": {
     "title": "Tranzacții",
     "subtitle": "Vezi, filtrează și ajustează toate tranzacțiile tale.",
@@ -358,7 +349,9 @@
     "editCategory": {
       "title": "Schimbă categoria",
       "body": "Alege noua categorie pentru această tranzacție. AI-ul va învăța din corectura ta.",
-      "save": "Salvează categoria"
+      "save": "Salvează categoria",
+      "subcategory": "Subcategorie",
+      "noSubcategory": "Fără"
     },
     "ignore": "Ignoră tranzacția",
     "unignore": "Reactivează tranzacția",
@@ -370,7 +363,6 @@
       "cta": "Încarcă extras"
     }
   },
-
   "Budgets": {
     "title": "Bugete",
     "subtitle": "Setează limite lunare pe categorii și urmărește execuția lor.",
@@ -401,7 +393,6 @@
       "cta": "Crează primul buget"
     }
   },
-
   "Goals": {
     "title": "Obiective financiare",
     "subtitle": "Urmărește economiile pentru lucrurile care contează cu adevărat.",
@@ -432,7 +423,6 @@
       "cta": "Crează primul obiectiv"
     }
   },
-
   "Insights": {
     "title": "Insight-uri AI",
     "subtitle": "Observații personalizate despre finanțele tale, generate săptămânal.",
@@ -458,7 +448,6 @@
       "body": "Încarcă mai multe extrase pentru ca AI-ul să poată identifica tipare relevante."
     }
   },
-
   "Reports": {
     "title": "Rapoarte",
     "subtitle": "Sumar narativ scris de AI, evoluție istorică și recomandări concrete.",
@@ -481,7 +470,6 @@
     "generate": "Generează raport",
     "generating": "Se generează raportul..."
   },
-
   "Settings": {
     "title": "Setări",
     "subtitle": "Gestionează contul, preferințele și securitatea.",
@@ -516,7 +504,6 @@
       "deleteConfirmAction": "Da, șterge contul"
     }
   },
-
   "Categories": {
     "Food & Groceries": "Alimente și cumpărături",
     "Restaurants & Cafes": "Restaurante și cafenele",
@@ -535,7 +522,6 @@
     "Cash Withdrawal": "Retrageri numerar",
     "Other": "Altele"
   },
-
   "StatementStatus": {
     "uploaded": "Încărcat",
     "processing": "În procesare",
@@ -543,7 +529,6 @@
     "failed": "Eșuat",
     "requires_ocr": "Necesită OCR"
   },
-
   "Errors": {
     "generic": "A apărut o eroare. Reîncearcă în câteva momente.",
     "unauthorized": "Sesiunea a expirat. Conectează-te din nou pentru a continua.",
@@ -555,7 +540,6 @@
     "ocrRequired": "Acest extras necesită OCR. Procesarea poate dura mai mult.",
     "processingFailed": "Procesarea a eșuat. Te rugăm să reîncerci sau să contactezi suportul."
   },
-
   "Toasts": {
     "saved": "Modificările au fost salvate",
     "deleted": "Element șters",
@@ -569,5 +553,35 @@
     "goalCreated": "Obiectivul a fost creat",
     "passwordUpdated": "Parola a fost actualizată",
     "profileUpdated": "Profilul a fost actualizat"
+  },
+  "Statistics": {
+    "title": "Statistici",
+    "subtitle": "Venituri, cheltuieli și tendințe pe categorii în timp",
+    "presets": {
+      "3m": "3 luni",
+      "6m": "6 luni",
+      "12m": "12 luni"
+    },
+    "customStart": "Dată început",
+    "customEnd": "Dată sfârșit",
+    "cards": {
+      "totalIncome": "Total venituri",
+      "totalExpenses": "Total cheltuieli",
+      "net": "Net",
+      "savingsRate": "Rată de economisire",
+      "avgMonthlyIncome": "Venit lunar mediu",
+      "avgMonthlyExpenses": "Cheltuieli lunare medii"
+    },
+    "sections": {
+      "bySubcategory": "Cheltuieli pe subcategorii",
+      "bySubcategorySubtitle": "Cele mai mari subcategorii din perioada selectată",
+      "topMerchants": "Top comercianți",
+      "topMerchantsSubtitle": "Unde au plecat cei mai mulți bani"
+    },
+    "empty": "Nu există date pentru această perioadă",
+    "txCount": "{count} tranz.",
+    "recategorize": "Reclasifică tot",
+    "recategorizeDone": "Reclasificate {count} tranzacții",
+    "recategorizeError": "Nu s-au putut reclasifica tranzacțiile"
   }
 }
